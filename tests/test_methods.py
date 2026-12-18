@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from cell_sift import barcode_axes as axes
-from cell_sift import jurkat_levels, predict_pairs, select_set
+from cell_sift import jurkat_levels, predict_pairs, select_set, stress
 
 
 def references(seed=0):
@@ -103,6 +103,28 @@ def test_residuals_agree_with_free_mix_decoder():
     x = np.random.default_rng(1).dirichlet(np.ones(48), 50)
     nearest = select_set.residuals(x, refs).argmin(axis=1)
     assert (nearest == predict_pairs.free_mix_predict(x, refs, select_set.LIBRARY)).mean() > 0.95
+
+
+def test_reject_option_tells_one_two_and_three_proteins_apart():
+    refs = references()
+    pair = 0.5 * refs[0] + 0.5 * refs[1]
+    three = (refs[2] + refs[3] + refs[4]) / 3
+    x = np.array([pair, refs[5], three])
+    limits = {"single": 0.5, "misfit": 0.5, "third": 0.5}
+    # A little noise so no residual is exactly zero
+    x = x + np.random.default_rng(0).normal(0, 1e-5, x.shape)
+    labels = stress.classify(stress.fits(x, refs), limits)
+    assert labels.tolist() == [select_set.LIBRARY.index((0, 1)), stress.SINGLE + 5, stress.REJECT]
+
+
+def test_randomised_search_still_meets_the_threshold():
+    n = len(select_set.LIBRARY)
+    dist = [np.ones((10, n)) for _ in range(n)]
+    for k in range(n):
+        dist[k][:, k] = 0
+    dist[7][:, 3] = -1
+    chosen, recall = select_set.select(dist, 0.9, np.random.default_rng(0))
+    assert recall.min() >= 0.9 and len(chosen) == n - 1
 
 
 def test_fitted_shares_learns_strengths_without_the_held_out_pair():

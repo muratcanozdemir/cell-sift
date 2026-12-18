@@ -94,3 +94,42 @@ Cells for every pair are made by blending two real single-protein cells, with pr
 **Do not treat a set as guaranteed.** On the 61 measured pairs the simulation matches the average (0.968 simulated, 0.964 real) but ranks pairs only loosely (rank correlation 0.47). It gave mTagBFP2+mKate2 0.99; real cells give 0.16. In that pair one protein supplies about 92% of the signal, and a simulation that borrows proportions from other pairs cannot foresee that.
 
 Outputs in `../results/select/`: `set_90.csv`, `set_95.csv`, `set_99.csv`, `all_pairs.csv`, `simulation_check.csv`, `summary.csv`.
+
+## Harder tests of the decoder
+
+    uv run cell-sift stress
+
+**Reject option.** A cell is called one protein if a second adds little to the fit, and rejected if no pair fits it or a third protein fits much better. The three thresholds are set on one half of the single-protein cells and blends of them; reference spectra come from the same half. No barcode data is used to set them. Testing uses the other half and up to 500 cells per barcode. "Lenient" aims to recognise 95% of single-protein cells and lets each rejection rule discard 1% of calibration blends; "strict" uses 99% and 5%. Means over 5 seeds:
+
+| Cells | No rejection: correct | Lenient: correct | Strict: correct |
+|---|---|---|---|
+| two proteins, real barcodes | 0.96 | 0.81 | 0.74 |
+| two proteins, simulated | 0.98 | 0.96 | 0.90 |
+| one protein, real | 0 | 0.95 | 0.98 |
+| three proteins, simulated (correct means rejected) | 0 | 0.87 | 0.93 |
+
+- Real pair cells are rejected far more often than simulated ones (15% against 2%, lenient), almost all by the third-protein rule. The cause is not known. Subtracting autofluorescence made it worse (21%, one seed, not part of the code).
+- No unstained cell passes the brightness cutoff, so cells with no protein are removed before decoding.
+
+**Software pool.** Calls for barcode cells are mixed with one-protein cells (10% of the pool) and three-protein cells (5%); these shares are assumed. The decoder works cell by cell, so pooling changes no individual call. What it adds is purity: the share of cells given a barcode's name that really carry it.
+
+| | No rejection | Lenient | Strict |
+|---|---|---|---|
+| Mean recall | 0.96 | 0.82 | 0.75 |
+| Mean purity | 0.92 | 0.98 | 0.99 |
+| Lowest purity | 0.79 | 0.52 | 0.67 |
+| Pool called as one of the 92 unmeasured pairs | 10.9% | 1.1% | 0.3% |
+
+This pool has no run-to-run differences beyond those between the files, and nothing like cell doublets. Only a real pooled sample can test those.
+
+**Repeated seeds.** The set selection was run with 10 seeds, each with the greedy search and with a variant that drops one of the three worst pairs at random.
+
+| Threshold | Set size | Measured members reaching it on real cells | Pairs in every run | Pairs in any run |
+|---|---|---|---|---|
+| 0.90 | 146-149 | 54-57 of 57-60 | 145 | 150 |
+| 0.95 | 131-136 | 48-50 of 51-53 | 129 | 141 |
+| 0.99 | 40-52 | 11-19 of 13-21 | 2 | 89 |
+
+Treat any one 99% set as an example, not a result. The `set_99.csv` above is one such run.
+
+Outputs in `../results/stress/`: `rejection.csv`, `pool.csv`, `selection_seeds.csv`, `selection_stability.csv`.

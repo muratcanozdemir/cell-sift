@@ -18,3 +18,7 @@ These are the outputs of the four analyses, as plain tables. The [dashboard](htt
 | `select/summary.csv` | accuracy target | set size and how it holds up on real data |
 | `levels/summary.csv` | choice of channels | recall over 48 dye-level wells |
 | `levels/per_well.csv` | channels and well | recall of that well |
+| `stress/rejection.csv` | reject setting and kind of cell | correct, wrong and rejected shares over 5 seeds |
+| `stress/pool.csv` | reject setting and barcode | recall and purity in a software pool |
+| `stress/selection_seeds.csv` | seed, search and accuracy target | set size and real-data check |
+| `stress/selection_stability.csv` | accuracy target | pairs kept in every run, and in any |

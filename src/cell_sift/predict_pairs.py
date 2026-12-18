@@ -27,9 +27,9 @@ def autofluorescence():
     return np.median(axes.load_raw(axes.DATA / "pos_pR_fp/00.unstained.csv"), axis=0)
 
 
-def load(background=0):
+def load(background=0, seed=0):
     """Cells per unordered pair, and per protein its reference spectrum and median brightness."""
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(seed)
     sample_map = axes.read_sample_map()
     cells = {}
     for path in sorted(glob.glob(str(axes.DATA / "pos_pMuSICs/*.csv"))):

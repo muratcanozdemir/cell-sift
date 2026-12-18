@@ -3,7 +3,13 @@
 import argparse
 import importlib
 
-ANALYSES = {"axes": "barcode_axes", "predict": "predict_pairs", "select": "select_set", "levels": "jurkat_levels"}
+ANALYSES = {
+    "axes": "barcode_axes",
+    "predict": "predict_pairs",
+    "select": "select_set",
+    "levels": "jurkat_levels",
+    "stress": "stress",
+}
 
 
 def main():

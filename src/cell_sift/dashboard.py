@@ -53,6 +53,7 @@ def main():
         "simulation_check": table("select/simulation_check.csv"),
         "levels": table("levels/summary.csv"),
         "wells": table("levels/per_well.csv"),
+        "seeds": table("stress/selection_seeds.csv"),
         "cells": jurkat_sample(),
     }
     out = paths.SITE / "data.json"
