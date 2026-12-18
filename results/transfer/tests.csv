@@ -1,0 +1,5 @@
+test,value,one_sided_p
+radius against shift_size,-0.07472236911686937,0.6893
+radius against rejected,0.11940678371142556,0.243
+median signature cosine,-0.45379890319908955,
+share of barcodes with positive cosine,0.21311475409836064,

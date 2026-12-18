@@ -10,6 +10,7 @@ ANALYSES = {
     "levels": "jurkat_levels",
     "stress": "stress",
     "leftover": "leftover",
+    "transfer": "transfer",
 }
 
 

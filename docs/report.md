@@ -45,6 +45,8 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **7. The rejections come from a fixed spectral shift in some barcodes.** Ten barcodes hold 75% of them. One extra component learned from half of a barcode's cells cuts rejection from 15% to 2%. Borrowing it from other barcodes that share a protein, which would also work for an unmeasured pair with such neighbours, gives 8%. It works for CyOFP1 and miRFP670 barcodes, much less for mTFP1 ones and not for mTagBFP2+mKate2. What causes the shift is not known.
 
+**8. Energy transfer does not explain the shifts in general.** Shift size does not track the Förster radius of the two proteins, and most shifts point away from where transfer would put them. mTagBFP2+mKate2 is the exception and matches closely, but it is one construct in one file. The proteins are expressed as separate chains, so transfer was not expected to be common.
+
 ## Limits
 
 - Every sample was measured separately, not pooled, so results are probably optimistic.
@@ -57,4 +59,4 @@ Methods, full tables and limits are in [methods.md](methods.md).
 1. Get expression per protein and position, or measure each new pair briefly: this is the missing input for gap finding.
 2. Find a second spectral dataset with per-cell data, on another instrument, to test whether anything carries over.
 3. Test on a truly pooled sample.
-4. Explain the fixed spectral shift in some real barcodes (below): check for energy transfer between the two proteins, and remeasure the references of the proteins involved.
+4. Explain the fixed spectral shift in some real barcodes (below): remeasure the references of the proteins involved, mTFP1 first.

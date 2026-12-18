@@ -155,3 +155,24 @@ The third-protein rule causes nearly all rejections of real pairs. For each barc
 - Possible causes, neither tested: energy transfer between the two proteins, or single-protein references that do not match the proteins as expressed in pairs.
 
 Outputs in `../results/stress/`: `leftover.csv`, `leftover_summary.csv`.
+
+## Is the shift energy transfer?
+
+    uv run cell-sift transfer
+
+[Lu et al.](https://doi.org/10.1021/acssynbio.4c00807) express the two proteins as separate chains, split by a tandem P2A-T2A sequence, and report that fusion products were largely negligible. Transfer needs the proteins to stay close. Two tests, over the 61 measured barcodes:
+
+| Test | Transfer predicts | Found |
+|---|---|---|
+| Rank correlation of Förster radius with shift size | positive | -0.07 (one-sided p 0.69) |
+| Rank correlation of Förster radius with rejected share | positive | 0.12 (one-sided p 0.24) |
+| Median cosine between shift and predicted transfer signature | positive | -0.45 (21% of barcodes positive) |
+
+- The donor is taken to be the protein with the bluer emission.
+- p-values shuffle which protein has which spectra, because barcodes share proteins.
+- Most mTFP1 barcodes point strongly against transfer: more mTFP1-like signal than a blend allows. A mismatched mTFP1 reference is a suspect, not tested.
+- mTagBFP2+mKate2 has cosine 0.84, higher than with any unrelated pair's signature. A fraction of uncleaved protein would do this; it is one construct in one file.
+- Radii use FPbase spectra and assume random orientation. They rank pairs and say nothing about actual distance.
+- The signature takes emission shapes from the single-protein references, so a wrong reference affects this test too.
+
+Outputs in `../results/transfer/`: `barcodes.csv`, `tests.csv`, `proteins.csv`.

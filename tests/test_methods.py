@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from cell_sift import barcode_axes as axes
-from cell_sift import jurkat_levels, leftover, predict_pairs, select_set, stress
+from cell_sift import jurkat_levels, leftover, predict_pairs, select_set, stress, transfer
 
 
 def references(seed=0):
@@ -159,3 +159,21 @@ def test_an_extra_component_explains_a_fixed_shift_but_not_the_held_out_barcodes
     offsets = {(0, 1): shift, (0, 2): np.zeros(48)}
     assert leftover.borrowed(offsets, refs, (0, 1)) == []
     assert len(leftover.borrowed(offsets, refs, (0, 2))) == 1
+
+
+def test_transfer_signature_moves_donor_signal_to_the_acceptor():
+    refs = references()
+    s = transfer.signature(refs, 0, 1)
+    assert s.sum() == pytest.approx(0)
+    x = 0.5 * refs[0] + 0.5 * refs[1] + 0.1 * s
+    shift = leftover.mean_leftover(x[None], refs, (0, 1))
+    assert transfer.cosine_with_signature(refs, (0, 1), 0, 1, shift) == pytest.approx(1)
+
+
+def test_forster_radius_is_larger_when_emission_overlaps_excitation():
+    def peak(nm):
+        return np.exp(-((transfer.WAVELENGTHS - nm) ** 2) / 800)
+
+    donor = {"emission": peak(500), "quantum_yield": 0.6}
+    near, far = ({"excitation": peak(nm), "extinction": 50_000} for nm in (505, 650))
+    assert transfer.forster_radius(donor, near) > 2 * transfer.forster_radius(donor, far)
