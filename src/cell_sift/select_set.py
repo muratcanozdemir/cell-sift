@@ -76,23 +76,36 @@ def recall_within(dist, chosen):
     return np.array([(chosen[d[:, chosen].argmin(axis=1)] == k).mean() for k, d in zip(chosen, dist)])
 
 
-def select(dist, threshold):
-    """Drop the worst pair until every survivor reaches the threshold (greedy, not optimal)."""
+def select(dist, threshold, rng=None):
+    """Drop the worst pair until every survivor reaches the threshold (greedy, not optimal).
+
+    With `rng`, drop one of the three worst failing pairs at random, to see how much the order matters.
+    """
     chosen = list(range(len(LIBRARY)))
     while True:
         recall = recall_within([dist[k] for k in chosen], chosen)
         if recall.min() >= threshold:
             return chosen, recall
-        chosen.pop(int(recall.argmin()))
+        worst = int(recall.argmin())
+        if rng is not None:
+            failing = [i for i in np.argsort(recall)[:3] if recall[i] < threshold]
+            worst = int(rng.choice(failing))
+        chosen.pop(worst)
+
+
+def load_singles():
+    """Single-protein spectra of every cell, in protein order."""
+    singles = [None] * 18
+    for path in glob.glob(str(axes.DATA / "pR_fp_singlets/*.csv")):
+        singles[int(Path(path).name.split(".")[0]) - 1] = axes.load_spectra(path)
+    return singles
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(0)
     cells, refs, _ = load()
-    singles = [None] * 18
-    for path in glob.glob(str(axes.DATA / "pR_fp_singlets/*.csv")):
-        singles[int(Path(path).name.split(".")[0]) - 1] = axes.load_spectra(path)
+    singles = load_singles()
 
     shares = measured_shares(cells, refs)
     simulated = [residuals(x, refs) for x in simulate(singles, refs, shares, rng)]

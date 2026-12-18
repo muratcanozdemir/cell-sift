@@ -71,11 +71,11 @@ function start(D) {
   /* headline numbers */
   const meanRecall = D.barcodes.reduce((s, r) => s + r.recall_among_all, 0) / D.barcodes.length;
   const free = D.prediction.find((r) => r.model === "free mix per cell");
-  const strict = D.selection.find((r) => r.threshold === 0.99);
+  const sizes99 = D.seeds.filter((r) => r.threshold === 0.99).map((r) => r.set_size);
   [
     [pct(meanRecall, 1), "mean recall among the 61 measured protein-pair barcodes"],
     [pct(free.cell_recall_of_153), "decoded correctly among 153 pairs using single-protein spectra only"],
-    [strict.set_size, "pairs kept when each must reach 99% in simulation"],
+    [`${Math.min(...sizes99)}–${Math.max(...sizes99)}`, "pairs kept when each must reach 99% in simulation, depending on the random seed"],
     [`${pct(D.levels[0].recall_48_way)} → ${pct(D.levels[1].recall_48_way)}`, "48 dye-level wells: two dyes, then with a reference dye"],
   ].forEach(([value, label]) => {
     const t = el("div", { class: "tile" }, $("tiles"));

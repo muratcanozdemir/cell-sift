@@ -39,6 +39,10 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **4. A distinct set can be shortlisted, not guaranteed.** Greedy selection on simulated cells keeps 133 of 153 pairs at a 0.95 threshold and 49 at 0.99. On real data, 49 of 52 and 16 of 20 measured members meet the threshold. The simulation gave mTagBFP2+mKate2 0.99; real cells give 0.16, because one protein supplies about 92% of its signal.
 
+**5. Rejecting cells that are not pairs works, at a high price.** With a reject option, 95% of one-protein cells are recognised and 87% of simulated three-protein cells are rejected, but correct calls on real pair cells fall from 96% to 81%. In a software pool, the share of a barcode's calls that are right rises from 92% to 98%. Some barcodes are nearly lost: mTagBFP2+mKate2 keeps under 1% of its cells.
+
+**6. The 99% set is not stable.** Over 10 random seeds its size runs from 40 to 52, and only 2 pairs appear in every run. The 90% and 95% sets vary much less.
+
 ## Limits
 
 - Every sample was measured separately, not pooled, so results are probably optimistic.
@@ -51,11 +55,4 @@ Methods, full tables and limits are in [methods.md](methods.md).
 1. Get expression per protein and position, or measure each new pair briefly: this is the missing input for gap finding.
 2. Find a second spectral dataset with per-cell data, on another instrument, to test whether anything carries over.
 3. Test on a truly pooled sample.
-
-## Deferred: harder tests of the decoder
-
-Not done yet; set aside for later.
-
-- **Cells with one protein, three or more, or none.** The decoder assumes exactly two and cannot reject a cell.
-- **A pooled sample made in software**, mixing the existing files, to test decoding with rejection. It cannot show run-to-run differences.
-- **Uncertainty.** Set sizes and recalls come from one random seed and a greedy search. Rerun with several seeds and report the range.
+4. Find why the reject option discards so many real pair cells (simulated pairs: 2%, real: 15%).
