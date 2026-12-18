@@ -133,3 +133,25 @@ This pool has no run-to-run differences beyond those between the files, and noth
 Treat any one 99% set as an example, not a result. The `set_99.csv` above is one such run.
 
 Outputs in `../results/stress/`: `rejection.csv`, `pool.csv`, `selection_seeds.csv`, `selection_stability.csv`.
+
+## What the pair fit leaves over
+
+    uv run cell-sift leftover
+
+The third-protein rule causes nearly all rejections of real pairs. For each barcode, the mean of what remains after fitting its two references is added as one extra component. Lenient setting, up to 300 cells per file, means over 3 seeds:
+
+| Extra component | Real pair cells rejected by the rule |
+|---|---|
+| none | 14.7% |
+| own, learned on the other half of the barcode's cells | 1.6% |
+| own, learned on another file (barcodes with several files only: 14.2% before) | 4.5% |
+| borrowed from other barcodes sharing a protein | 7.9% |
+
+- The shift is reproducible: it holds across cells and largely across files, so it is not random noise.
+- Borrowing works where the shift follows a protein (CyOFP1+miRFP670: 86% to 0%) and fails where it is particular to the pair (mTagBFP2+mKate2: 70% to 70%).
+- The cost: simulated three-protein cells rejected by the reject option fall from 87% to 82% with borrowed components.
+- The extra component is offered only to the cell's own pair (to the best-fitting pair for three-protein cells). Offering it to all 153 pairs would reject no more cells than reported, and could let more three-protein cells through.
+- It needs barcode data, unlike the decoder itself. It was applied to rejection only, not to which pair is called.
+- Possible causes, neither tested: energy transfer between the two proteins, or single-protein references that do not match the proteins as expressed in pairs.
+
+Outputs in `../results/stress/`: `leftover.csv`, `leftover_summary.csv`.

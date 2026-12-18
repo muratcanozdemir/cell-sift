@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from cell_sift import barcode_axes as axes
-from cell_sift import jurkat_levels, predict_pairs, select_set, stress
+from cell_sift import jurkat_levels, leftover, predict_pairs, select_set, stress
 
 
 def references(seed=0):
@@ -145,3 +145,17 @@ def test_select_drops_the_confusable_pair_and_keeps_the_rest():
     chosen, recall = select_set.select(dist, 0.9)
     assert chosen == [k for k in range(n) if k != 7]
     assert recall.min() == 1
+
+
+def test_an_extra_component_explains_a_fixed_shift_but_not_the_held_out_barcodes_own():
+    refs = references()
+    shift = np.zeros(48)
+    shift[5] = 0.05
+    x = np.array([0.5 * refs[0] + 0.5 * refs[1] + shift])
+    plain = stress.fits(x, refs)["r2"]
+    own = leftover.refit(x, refs, (0, 1), [shift], plain)
+    assert own[0] < 1e-12 < plain[0]
+    # Only the barcode itself carries the shift: borrowing from others must find nothing
+    offsets = {(0, 1): shift, (0, 2): np.zeros(48)}
+    assert leftover.borrowed(offsets, refs, (0, 1)) == []
+    assert len(leftover.borrowed(offsets, refs, (0, 2))) == 1

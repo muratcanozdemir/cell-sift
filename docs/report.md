@@ -43,6 +43,8 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **6. The 99% set is not stable.** Over 10 random seeds its size runs from 40 to 52, and only 2 pairs appear in every run. The 90% and 95% sets vary much less.
 
+**7. The rejections come from a fixed spectral shift in some barcodes.** Ten barcodes hold 75% of them. One extra component learned from half of a barcode's cells cuts rejection from 15% to 2%. Borrowing it from other barcodes that share a protein, which would also work for an unmeasured pair with such neighbours, gives 8%. It works for CyOFP1 and miRFP670 barcodes, much less for mTFP1 ones and not for mTagBFP2+mKate2. What causes the shift is not known.
+
 ## Limits
 
 - Every sample was measured separately, not pooled, so results are probably optimistic.
@@ -55,4 +57,4 @@ Methods, full tables and limits are in [methods.md](methods.md).
 1. Get expression per protein and position, or measure each new pair briefly: this is the missing input for gap finding.
 2. Find a second spectral dataset with per-cell data, on another instrument, to test whether anything carries over.
 3. Test on a truly pooled sample.
-4. Find why the reject option discards so many real pair cells (simulated pairs: 2%, real: 15%).
+4. Explain the fixed spectral shift in some real barcodes (below): check for energy transfer between the two proteins, and remeasure the references of the proteins involved.
