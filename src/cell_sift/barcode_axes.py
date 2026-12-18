@@ -51,25 +51,40 @@ def read_sample_map():
     return out
 
 
-def load_spectra(path):
-    """Bright cells of one file as spectra that each sum to 1 (removes expression level)."""
-    x = pd.read_csv(path, usecols=CHANNELS)[CHANNELS].to_numpy(float)
+def load_raw(path):
+    return pd.read_csv(path, usecols=CHANNELS)[CHANNELS].to_numpy(float)
+
+
+def load_spectra(path, background=0):
+    """Bright cells of one file as spectra that each sum to 1 (removes expression level).
+
+    `background` (per channel, e.g. autofluorescence) is subtracted after the brightness cutoff.
+    """
+    x = load_raw(path)
     x = x[x.max(axis=1) >= MIN_PEAK]
-    x = np.clip(x, 0, None)
+    x = np.clip(x - background, 0, None)
     return x / x.sum(axis=1, keepdims=True)
 
 
-def split_halves(files, rng):
-    """Two halves of one barcode's cells. Whole files stay together when there are several."""
+def split_halves(files, rng, orders=None):
+    """Two halves of one barcode's cells. Whole files stay together when there are several.
+
+    `orders` gives each file's protein order. If the halves have no order in common, the split is
+    labelled "opposite orders": it compares two constructs, not two runs of one.
+    """
+    orders = [o for f, o in zip(files, orders or [None] * len(files)) if len(f)]
     files = [f for f in files if len(f)]
     if len(files) >= 2:
         order = sorted(range(len(files)), key=lambda i: -len(files[i]))
-        halves = [[], []]
+        halves, seen = [[], []], [set(), set()]
         for i in order:  # give each file to the smaller half
-            halves[int(sum(map(len, halves[1])) < sum(map(len, halves[0])))].append(files[i])
+            h = int(sum(map(len, halves[1])) < sum(map(len, halves[0])))
+            halves[h].append(files[i])
+            seen[h].add(orders[i])
         a, b = (np.vstack(h) for h in halves)
         if min(len(a), len(b)) >= MIN_CELLS:
-            return a, b, "separate files"
+            mixed = orders[0] is None or seen[0] & seen[1]
+            return a, b, "separate files" if mixed else "opposite orders"
     x = rng.permutation(np.vstack(files))
     return x[: len(x) // 2], x[len(x) // 2:], "same file(s)"
 
@@ -104,6 +119,13 @@ def cosine_distance(a, b):
     return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
+def repeat_distances(by_order):
+    """Centre distances between files of the same construct. The two protein orders are never compared."""
+    return [cosine_distance(u.mean(axis=0), v.mean(axis=0))
+            for group in by_order.values()
+            for u, v in itertools.combinations([f for f in group if len(f) >= MIN_CELLS], 2)]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(0)
@@ -126,7 +148,8 @@ def main():
 
     names, halves, how = [], [], []
     for key in sorted(files, key=lambda k: [FPS.index(p) for p in k.split("+")]):
-        a, b, mode = split_halves(files[key], rng)
+        labelled = [(x, order) for order, group in orders[key].items() for x in group]
+        a, b, mode = split_halves(files[key], rng, [next(o for y, o in labelled if y is x) for x in files[key]])
         if min(len(a), len(b)) < MIN_CELLS:
             print(f"skipped {key}: only {len(a) + len(b)} bright cells")
             continue
@@ -156,14 +179,13 @@ def main():
         nearest = int(np.nanargmin(acc[i]))
         # How much of the measured centre each protein's single-protein spectrum explains
         weights, _ = nnls(np.array([refs[p] for p in key.split("+")]).T, centres[i])
-        between_files = [cosine_distance(u.mean(axis=0), v.mean(axis=0))
-                         for u, v in itertools.combinations([f for f in files[key] if len(f) >= MIN_CELLS], 2)]
+        repeats = repeat_distances(orders[key])
         rows.append({
             "barcode": key, "cells": len(x), "files": len(files[key]), "split": how[i],
             "spread": spread, "recall_among_all": all_way[i],
             "most_confused_with": names[nearest], "that_pair_accuracy": acc[i, nearest],
             "min_protein_share": weights.min() / weights.sum(),
-            "max_between_file_distance": max(between_files, default=np.nan),
+            "max_repeat_distance": max(repeats, default=np.nan),
             "nearest_centre_distance": min(cosine_distance(centres[i], c) for k, c in enumerate(centres) if k != i),
         })
     per = pd.DataFrame(rows)
@@ -197,10 +219,10 @@ def main():
     print(pairs.nsmallest(12, "balanced_accuracy").to_string(index=False))
     print(per.nsmallest(12, "recall_among_all")[
         ["barcode", "split", "recall_among_all", "most_confused_with", "that_pair_accuracy",
-         "min_protein_share", "max_between_file_distance", "nearest_centre_distance"]].to_string(index=False))
-    rep = per.dropna(subset=["max_between_file_distance"])
-    print(f"barcodes with repeat files: {len(rep)}; repeat distance exceeds nearest-barcode distance in "
-          f"{(rep.max_between_file_distance > rep.nearest_centre_distance).sum()}")
+         "min_protein_share", "max_repeat_distance", "nearest_centre_distance"]].to_string(index=False))
+    rep = per.dropna(subset=["max_repeat_distance"])
+    print(f"barcodes with same-order repeats: {len(rep)}; repeat distance exceeds nearest-barcode distance in "
+          f"{(rep.max_repeat_distance > rep.nearest_centre_distance).sum()}")
     print(pd.DataFrame(order_rows).to_string(index=False))
 
 

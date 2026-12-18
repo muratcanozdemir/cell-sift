@@ -12,22 +12,22 @@ Data: `data/lu_repo` is a clone of [birtwistlelab/MuSIC-Fluorescent-Protein-Barc
 
 1. Keep cells whose brightest channel is at least 14,000. Set negative values to 0 and scale each cell to sum to 1, which removes overall brightness. At most 2,000 cells per file.
 2. A barcode is an unordered pair of proteins. Its centre is the mean spectrum.
-3. Fit one Gaussian per barcode, with its own covariance, on one half of the data and test on the other, both ways. Halves are separate files where possible (25 barcodes), otherwise a random split of cells (36).
+3. Fit one Gaussian per barcode, with its own covariance, on one half of the data and test on the other, both ways. Halves are separate files where possible (25 barcodes), otherwise a random split of cells (36). In 4 of the 25, the two halves are the two protein orders, so the test is across constructs rather than runs.
 
 ## Results
 
 - 61 barcodes, 1,830 pairs. 14 pairs have balanced accuracy below 0.90 and 23 below 0.99. None is below 0.75.
 - All 14 pairs below 0.90 involve mTFP1+EGFP. Lu also reports trouble with mTFP1.
-- Picking among all 61 at once: mean recall 0.986 (0.973 split by file, 0.995 split within files).
+- Picking among all 61 at once: mean recall 0.986 (0.977 for 21 split by file, 0.952 for 4 split by protein order, 0.995 for 36 split within files).
 - Weakest: mTFP1+EGFP (0.67) and CyOFP1+mRuby3 (0.85).
-- Of 25 barcodes with repeat files, 4 differ more between their own files than from the nearest other barcode: CyOFP1+mRuby3, EGFP+mRuby3, mCerulean3+mRuby3, mBeRFP+mClover3.
+- 21 barcodes have repeat files of the same protein order. None differs more between those repeats than from the nearest other barcode.
 - Protein order can matter: EGFP-mRuby3 and mRuby3-EGFP have clearly different centres (`../results/axes/orders.csv`).
 
 ## Limits
 
 - **Do not compare these numbers with the paper's.** Here the classifier learns from each barcode's own cells. Lu decodes from single-protein reference spectra, which is harder. For example, mClover3+mPapaya failed in the paper but is easy to recognise here.
 - Each barcode was transfected and measured separately, not in one pooled sample. Run differences could make barcodes look more distinct than they are, especially for the 36 split within files.
-- No autofluorescence subtraction.
+- No autofluorescence subtraction (checked for the decoder only, below).
 - The classifier was changed after a first run. A shared-covariance version gave mean recall 0.91 and misread some tight barcodes. The reported figures are therefore somewhat favourable.
 - Instrument gains were set for this experiment, so centres do not carry over to other instruments.
 
@@ -64,15 +64,20 @@ Reference spectra come only from the 18 single-protein files. "Of 153" means eve
 | Weighted by single-protein brightness | 0.031 | 0.49 | 0.56 |
 | Protein weights learned from the other 60 barcodes | 0.010 | 0.69 | 0.77 |
 | Best possible mix (uses the answer) | 0.0006 | 0.90 | 0.93 |
+| Baseline: unmix over all 18 proteins, take the two largest | n/a | 0.93 | 0.96 |
 | No fixed position: each cell gets its own mix | n/a | 0.96 | 0.99 |
+| The same, autofluorescence subtracted | n/a | 0.97 | 0.99 |
 | Measured centres, same cosine matching (for comparison) | n/a | n/a | 0.93 |
 
 - A measured pair is very nearly a straight mix of its two proteins. What cannot be predicted well is the proportion.
 - Letting each cell choose its own proportion avoids that problem, and uses no barcode data at all.
+- The baseline is non-negative least squares on each cell. Limiting the fit to two proteins does better.
+- Autofluorescence is the median of `00.unstained.csv`, subtracted after the brightness cutoff from references and barcode cells. mTagBFP2+mKate2 rises only from 0.16 to 0.20.
+- Weighting channels by the scatter of single-protein cells was tried as a fix for that pair and made it worse (0.02 or lower; mean recall 0.96). This trial is not part of the code.
 - The main failure is mTagBFP2+mKate2 (0.16): its signal is about 92% mKate2, and 79% of its cells are read as mBeRFP+mKate2. Lu also reports reduced performance for it.
 - Not a like-for-like comparison with Lu's decoder, which thresholds each protein. For example, mClover3+mPapaya failed there and reaches 0.97 here.
 - The decoder is told every cell carries two different proteins. It was not tested on cells with one, or three or more.
-- References and barcodes come from the same study and instrument. No autofluorescence subtraction.
+- References and barcodes come from the same study and instrument. Except for the one row above, no autofluorescence subtraction.
 
 ## Scoring all 153 pairs and picking a distinct set
 
