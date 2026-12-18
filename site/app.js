@@ -260,7 +260,9 @@ function start(D) {
     "brightness-weighted": "Weighted by protein brightness",
     "weights learned from other barcodes": "Mix learned from other barcodes",
     "best possible mix (uses answer)": "Best single mix (uses the answer)",
+    "ordinary unmixing, two largest": "Ordinary unmixing (baseline)",
     "free mix per cell": "Each cell gets its own mix",
+    "free mix per cell, autofluorescence subtracted": "Own mix, autofluorescence removed",
     "measured centres, same matching": "Measured centres (comparison)",
   };
   function paintBars() {

@@ -22,14 +22,19 @@ def unit(x):
     return x / np.linalg.norm(x, axis=-1, keepdims=True)
 
 
-def load():
+def autofluorescence():
+    """Median raw signal of unstained cells, per channel."""
+    return np.median(axes.load_raw(axes.DATA / "pos_pR_fp/00.unstained.csv"), axis=0)
+
+
+def load(background=0):
     """Cells per unordered pair, and per protein its reference spectrum and median brightness."""
     rng = np.random.default_rng(0)
     sample_map = axes.read_sample_map()
     cells = {}
     for path in sorted(glob.glob(str(axes.DATA / "pos_pMuSICs/*.csv"))):
         pair = sample_map[re.search(r"_(S\d+)_", Path(path).name).group(1)]
-        x = axes.load_spectra(path)
+        x = axes.load_spectra(path, background)
         if len(x) > axes.MAX_CELLS:
             x = x[rng.choice(len(x), axes.MAX_CELLS, replace=False)]
         cells.setdefault(tuple(sorted(map(axes.FPS.index, pair))), []).append(x)
@@ -41,7 +46,7 @@ def load():
         k = int(Path(path).name.split(".")[0]) - 1
         raw = pd.read_csv(path, usecols=axes.CHANNELS)[axes.CHANNELS].to_numpy(float)
         brightness[k] = np.median(np.clip(raw[raw.max(axis=1) >= axes.MIN_PEAK], 0, None).sum(axis=1))
-        refs[k] = np.median(axes.load_spectra(path), axis=0)
+        refs[k] = np.median(axes.load_spectra(path, background), axis=0)
     assert np.all(brightness > 0), "a single-protein file is missing"
     return cells, refs / refs.sum(axis=1, keepdims=True), brightness
 
@@ -78,6 +83,17 @@ def free_mix_predict(x, refs, candidates):
         one = np.minimum(x2 - np.clip(xu, 0, None) ** 2 / uu, x2 - np.clip(xv, 0, None) ** 2 / vv)
         residual[:, k] = np.where((s >= 0) & (t >= 0), both, one)
     return residual.argmin(axis=1)
+
+
+def unmix_predict(x, refs, candidates):
+    """Baseline: unmix each cell over all 18 proteins, then take the pair holding the most signal."""
+    weights = np.array([nnls(refs.T, cell)[0] for cell in x])
+    return np.array([weights[:, list(c)].sum(axis=1) for c in candidates]).argmax(axis=0)
+
+
+def decode(predict, cells, refs, candidates):
+    """Recall of each measured barcode under a per-cell decoder."""
+    return np.array([(predict(x, refs, candidates) == candidates.index(p)).mean() for p, x in cells.items()])
 
 
 def main():
@@ -128,16 +144,22 @@ def main():
             row[f"centres_nearest_own_of_{size}"] = int(placed.sum())
         summary.append(row)
 
-    # Decoding where each cell picks its own mix: no assumption about weights at all
-    free = {"model": "free mix per cell"}
-    for candidates in (library, list(cells)):
-        hits = [free_mix_predict(x, refs, candidates) == candidates.index(p) for p, x in cells.items()]
-        recall = np.array([h.mean() for h in hits])
-        free[f"cell_recall_of_{len(candidates)}"] = recall.mean()
-        detail += [{"model": f"free mix per cell, of {len(candidates)}",
-                    "barcode": "+".join(axes.FPS[i] for i in p), "recall": r,
-                    "predicted_share_first": best[p]} for p, r in zip(cells, recall)]
-    summary.append(free)
+    # Per-cell decoders: no assumption about weights at all
+    clean_cells, clean_refs, _ = load(autofluorescence())
+    decoders = {
+        "ordinary unmixing, two largest": (unmix_predict, cells, refs),
+        "free mix per cell": (free_mix_predict, cells, refs),
+        "free mix per cell, autofluorescence subtracted": (free_mix_predict, clean_cells, clean_refs),
+    }
+    for label, (predict, x, r) in decoders.items():
+        row = {"model": label}
+        for candidates in (library, list(x)):
+            recall = decode(predict, x, r, candidates)
+            row[f"cell_recall_of_{len(candidates)}"] = recall.mean()
+            detail += [{"model": f"{label}, of {len(candidates)}",
+                        "barcode": "+".join(axes.FPS[i] for i in p), "recall": v,
+                        "predicted_share_first": best[p]} for p, v in zip(x, recall)]
+        summary.append(row)
 
     # For comparison: centres measured on half of each barcode's own cells, tested on the other half
     rng = np.random.default_rng(1)

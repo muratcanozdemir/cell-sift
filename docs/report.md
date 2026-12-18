@@ -31,9 +31,9 @@ A quick scan (8 searches, at most 3 results each) found embeddings of cells and 
 
 Methods, full tables and limits are in [methods.md](methods.md).
 
-**1. Measured protein pairs separate well.** Mean recall among 61 is 0.986. All 14 pairs below 0.90 pairwise accuracy involve mTFP1+EGFP. Of 25 pairs with repeat files, 4 differ more between their own files than from their nearest neighbour.
+**1. Measured protein pairs separate well.** Mean recall among 61 is 0.986. All 14 pairs below 0.90 pairwise accuracy involve mTFP1+EGFP. In the 21 pairs with repeat files of the same construct, none differs more between repeats than from its nearest neighbour. Protein order is a different matter: swapping it can move a pair further than that.
 
-**2. Unmeasured pairs can be decoded, but not placed as points.** A measured pair is close to a straight blend of its two proteins, but the proportion is hard to predict. Decoding with one fixed predicted position per pair reaches at best 0.77 among 61. Letting each cell have its own proportion reaches 0.99 among 61 and 0.96 among all 153, using single-protein spectra only. A barcode here is better seen as a line segment than a point.
+**2. Unmeasured pairs can be decoded, but not placed as points.** A measured pair is close to a straight blend of its two proteins, but the proportion is hard to predict. Decoding with one fixed predicted position per pair reaches at best 0.77 among 61. Letting each cell have its own proportion reaches 0.99 among 61 and 0.96 among all 153, using single-protein spectra only. Ordinary unmixing over all 18 proteins, keeping the two largest, reaches 0.93 among 153. A barcode here is better seen as a line segment than a point.
 
 **3. Intensity-level codes suffer from shared uptake.** With two dyes, 48-way recall is 0.69, and 32 of the 33 poorly separated pairs differ by both dyes moving together. Adding a third channel as an uptake reference gives 0.93. That the channel reads the constant third dye is our inference.
 
@@ -43,7 +43,7 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 - Every sample was measured separately, not pooled, so results are probably optimistic.
 - References and test data come from the same study and instrument.
-- No autofluorescence subtraction.
+- No autofluorescence subtraction in the main results. Subtracting it changes decoding little (0.96 to 0.97 among 153); it was not tried on results 1 or 4.
 - The classifier for result 1 was changed after a first run gave worse results.
 
 ## If continued
@@ -51,3 +51,11 @@ Methods, full tables and limits are in [methods.md](methods.md).
 1. Get expression per protein and position, or measure each new pair briefly: this is the missing input for gap finding.
 2. Find a second spectral dataset with per-cell data, on another instrument, to test whether anything carries over.
 3. Test on a truly pooled sample.
+
+## Deferred: harder tests of the decoder
+
+Not done yet; set aside for later.
+
+- **Cells with one protein, three or more, or none.** The decoder assumes exactly two and cannot reject a cell.
+- **A pooled sample made in software**, mixing the existing files, to test decoding with rejection. It cannot show run-to-run differences.
+- **Uncertainty.** Set sizes and recalls come from one random seed and a greedy search. Rerun with several seeds and report the range.

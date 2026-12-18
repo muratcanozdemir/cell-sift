@@ -35,6 +35,34 @@ def test_split_halves_keeps_files_apart_when_it_can():
     assert len(a) + len(b) == 410
 
 
+def test_split_halves_labels_a_split_across_protein_orders():
+    files = [np.full((200, 2), 1.0), np.full((150, 2), 2.0)]
+    assert axes.split_halves(files, np.random.default_rng(0), ["a-b", "b-a"])[2] == "opposite orders"
+    assert axes.split_halves(files, np.random.default_rng(0), ["a-b", "a-b"])[2] == "separate files"
+
+
+def test_repeat_distances_never_compare_protein_orders():
+    u, v = np.tile([1.0, 0.0], (60, 1)), np.tile([0.0, 1.0], (60, 1))
+    assert axes.repeat_distances({"a-b": [u], "b-a": [v]}) == []
+    assert axes.repeat_distances({"a-b": [u, u], "b-a": [v]}) == [pytest.approx(0)]
+
+
+def test_load_spectra_subtracts_background_after_the_brightness_cutoff(tmp_path):
+    cell = np.zeros(48)
+    cell[0], cell[1] = 14_000, 1_000
+    path = tmp_path / "cells.csv"
+    pd.DataFrame([cell], columns=axes.CHANNELS).to_csv(path, index=False)
+    x = axes.load_spectra(path, background=np.full(48, 500.0))
+    assert x[0, :2] == pytest.approx([13_500 / 14_000, 500 / 14_000])
+
+
+def test_unmixing_baseline_decodes_clean_blends():
+    refs = references()
+    pairs = select_set.LIBRARY
+    x = np.array([predict_pairs.mix(refs, p, 0.4) for p in pairs[:20]])
+    assert (predict_pairs.unmix_predict(x, refs, pairs) == np.arange(20)).all()
+
+
 def test_split_halves_falls_back_to_cells_for_one_file():
     x = np.arange(300.0).reshape(150, 2)
     a, b, how = axes.split_halves([x], np.random.default_rng(0))

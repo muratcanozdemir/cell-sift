@@ -243,6 +243,128 @@ best possible mix (uses answer),mPapaya+mCardinal,0.0013619759623673122,0.251046
 best possible mix (uses answer),mOrange2+mRuby3,0.0004901928193800087,0.1925214032554664,0.991
 best possible mix (uses answer),mRuby3+miRFP670,0.0007254488292598449,0.7881500992471538,0.8515
 best possible mix (uses answer),mKate2+mCardinal,0.000645330153420498,0.7799221836950351,0.9989701338825953
+"ordinary unmixing, two largest, of 153",EBFP2+mCerulean3,,0.33434287586321637,0.989247311827957
+"ordinary unmixing, two largest, of 153",EBFP2+mVenus,,0.22030112477284527,0.9985
+"ordinary unmixing, two largest, of 153",EBFP2+mPapaya,,0.4956071779320836,0.9992761491132827
+"ordinary unmixing, two largest, of 153",EBFP2+mOrange2,,0.16600020940192894,0.9904306220095693
+"ordinary unmixing, two largest, of 153",EBFP2+mCardinal,,0.12047775499397495,0.9955056179775281
+"ordinary unmixing, two largest, of 153",mTagBFP2+EGFP,,0.39382117613081596,0.9970304380103935
+"ordinary unmixing, two largest, of 153",mTagBFP2+mKate2,,0.07675634236925387,0.00851063829787234
+"ordinary unmixing, two largest, of 153",mTagBFP2+miRFP670,,0.5315907846149037,0.9957908163265307
+"ordinary unmixing, two largest, of 153",mT-Sapphire+mCerulean3,,0.6001758078690849,0.9995
+"ordinary unmixing, two largest, of 153",mT-Sapphire+mTFP1,,0.46808986461807167,0.9967105263157895
+"ordinary unmixing, two largest, of 153",mT-Sapphire+mOrange2,,0.4487493387411013,0.9935
+"ordinary unmixing, two largest, of 153",mT-Sapphire+mKate2,,0.21144867762959207,1.0
+"ordinary unmixing, two largest, of 153",mT-Sapphire+mCardinal,,0.7037568237172983,0.98
+"ordinary unmixing, two largest, of 153",mAmetrine+mCerulean3,,0.5654393859156565,0.9977011494252873
+"ordinary unmixing, two largest, of 153",mAmetrine+LSSmOrange,,0.4433815868219445,0.9803370786516854
+"ordinary unmixing, two largest, of 153",mAmetrine+mTFP1,,0.6264819704782968,0.9563318777292577
+"ordinary unmixing, two largest, of 153",mAmetrine+EGFP,,0.3928416398896622,1.0
+"ordinary unmixing, two largest, of 153",mAmetrine+CyOFP1,,0.7567872571974875,0.988
+"ordinary unmixing, two largest, of 153",mAmetrine+mVenus,,0.24545580500745812,1.0
+"ordinary unmixing, two largest, of 153",mAmetrine+mOrange2,,0.5013755999657556,0.993
+"ordinary unmixing, two largest, of 153",mAmetrine+mCardinal,,0.7000965376769688,0.9728997289972899
+"ordinary unmixing, two largest, of 153",mCerulean3+mBeRFP,,0.7543006284628245,0.988009592326139
+"ordinary unmixing, two largest, of 153",mCerulean3+mTFP1,,0.4102441455188039,0.994488333639537
+"ordinary unmixing, two largest, of 153",mCerulean3+EGFP,,0.2473021311239084,0.99
+"ordinary unmixing, two largest, of 153",mCerulean3+mClover3,,0.19453247582159316,0.9937317175094025
+"ordinary unmixing, two largest, of 153",mCerulean3+mVenus,,0.2722592565596472,0.9970352801660243
+"ordinary unmixing, two largest, of 153",mCerulean3+mOrange2,,0.2969439430919734,0.994
+"ordinary unmixing, two largest, of 153",mCerulean3+mRuby3,,0.17304605054887054,0.9905
+"ordinary unmixing, two largest, of 153",mCerulean3+mKate2,,0.42445745082237385,0.9846743295019157
+"ordinary unmixing, two largest, of 153",LSSmOrange+mBeRFP,,0.4753641540595045,0.9739507959479016
+"ordinary unmixing, two largest, of 153",LSSmOrange+CyOFP1,,0.3002759062696002,0.9832018325273606
+"ordinary unmixing, two largest, of 153",mBeRFP+mTFP1,,0.17048807526787219,0.7997881355932204
+"ordinary unmixing, two largest, of 153",mBeRFP+mClover3,,0.140376814400924,0.9621344832232853
+"ordinary unmixing, two largest, of 153",mBeRFP+mPapaya,,0.2661259899376106,0.9801488833746899
+"ordinary unmixing, two largest, of 153",mBeRFP+mRuby3,,0.1911756185742696,0.99302649930265
+"ordinary unmixing, two largest, of 153",mBeRFP+miRFP670,,0.40451627558905423,0.9968270756213644
+"ordinary unmixing, two largest, of 153",mTFP1+EGFP,,0.26266429793243873,0.8986402966625463
+"ordinary unmixing, two largest, of 153",mTFP1+CyOFP1,,0.332321342048481,0.9848948030929688
+"ordinary unmixing, two largest, of 153",mTFP1+mClover3,,0.23731674654537954,0.637625
+"ordinary unmixing, two largest, of 153",mTFP1+mVenus,,0.22468909081666646,0.7626666666666667
+"ordinary unmixing, two largest, of 153",mTFP1+mPapaya,,0.49956189766698894,0.6904058048911583
+"ordinary unmixing, two largest, of 153",mTFP1+mOrange2,,0.4275373678608649,0.65975
+"ordinary unmixing, two largest, of 153",mTFP1+mRuby3,,0.3035177387832241,0.7835
+"ordinary unmixing, two largest, of 153",mTFP1+mKate2,,0.5695293247527301,0.9754768392370572
+"ordinary unmixing, two largest, of 153",mTFP1+miRFP670,,0.5361477564301793,0.982066609735269
+"ordinary unmixing, two largest, of 153",EGFP+mClover3,,0.3244381496237655,0.9941164327002477
+"ordinary unmixing, two largest, of 153",EGFP+mOrange2,,0.4605417170304984,0.9939836699613236
+"ordinary unmixing, two largest, of 153",EGFP+mRuby3,,0.3662924381536211,0.990053557765876
+"ordinary unmixing, two largest, of 153",EGFP+mKate2,,0.3540366334587689,0.999
+"ordinary unmixing, two largest, of 153",CyOFP1+mRuby3,,0.2255370396623461,0.973313192346425
+"ordinary unmixing, two largest, of 153",CyOFP1+mKate2,,0.0638150771449369,0.878
+"ordinary unmixing, two largest, of 153",CyOFP1+mCardinal,,0.23136159064126682,0.9845288326300985
+"ordinary unmixing, two largest, of 153",CyOFP1+miRFP670,,0.5573361217022865,0.9842381786339754
+"ordinary unmixing, two largest, of 153",mClover3+mPapaya,,0.8604864294402266,0.07275
+"ordinary unmixing, two largest, of 153",mClover3+mRuby3,,0.5934086983953647,0.9908632640201638
+"ordinary unmixing, two largest, of 153",mClover3+mCardinal,,0.5011473637617164,0.9975
+"ordinary unmixing, two largest, of 153",mClover3+miRFP670,,0.7625669557046292,0.986
+"ordinary unmixing, two largest, of 153",mPapaya+mCardinal,,0.2510466049643923,0.9973094170403587
+"ordinary unmixing, two largest, of 153",mOrange2+mRuby3,,0.1925214032554664,0.9925
+"ordinary unmixing, two largest, of 153",mRuby3+miRFP670,,0.7881500992471538,0.998
+"ordinary unmixing, two largest, of 153",mKate2+mCardinal,,0.7799221836950351,1.0
+"ordinary unmixing, two largest, of 61",EBFP2+mCerulean3,,0.33434287586321637,0.989247311827957
+"ordinary unmixing, two largest, of 61",EBFP2+mVenus,,0.22030112477284527,0.9998333333333334
+"ordinary unmixing, two largest, of 61",EBFP2+mPapaya,,0.4956071779320836,0.9992761491132827
+"ordinary unmixing, two largest, of 61",EBFP2+mOrange2,,0.16600020940192894,0.9923444976076555
+"ordinary unmixing, two largest, of 61",EBFP2+mCardinal,,0.12047775499397495,0.9977528089887641
+"ordinary unmixing, two largest, of 61",mTagBFP2+EGFP,,0.39382117613081596,1.0
+"ordinary unmixing, two largest, of 61",mTagBFP2+mKate2,,0.07675634236925387,0.9982978723404256
+"ordinary unmixing, two largest, of 61",mTagBFP2+miRFP670,,0.5315907846149037,0.9998724489795918
+"ordinary unmixing, two largest, of 61",mT-Sapphire+mCerulean3,,0.6001758078690849,0.9995
+"ordinary unmixing, two largest, of 61",mT-Sapphire+mTFP1,,0.46808986461807167,0.9967105263157895
+"ordinary unmixing, two largest, of 61",mT-Sapphire+mOrange2,,0.4487493387411013,0.9965
+"ordinary unmixing, two largest, of 61",mT-Sapphire+mKate2,,0.21144867762959207,1.0
+"ordinary unmixing, two largest, of 61",mT-Sapphire+mCardinal,,0.7037568237172983,0.982
+"ordinary unmixing, two largest, of 61",mAmetrine+mCerulean3,,0.5654393859156565,0.9977011494252873
+"ordinary unmixing, two largest, of 61",mAmetrine+LSSmOrange,,0.4433815868219445,0.9803370786516854
+"ordinary unmixing, two largest, of 61",mAmetrine+mTFP1,,0.6264819704782968,0.9563318777292577
+"ordinary unmixing, two largest, of 61",mAmetrine+EGFP,,0.3928416398896622,1.0
+"ordinary unmixing, two largest, of 61",mAmetrine+CyOFP1,,0.7567872571974875,0.994
+"ordinary unmixing, two largest, of 61",mAmetrine+mVenus,,0.24545580500745812,1.0
+"ordinary unmixing, two largest, of 61",mAmetrine+mOrange2,,0.5013755999657556,0.993
+"ordinary unmixing, two largest, of 61",mAmetrine+mCardinal,,0.7000965376769688,0.9846431797651309
+"ordinary unmixing, two largest, of 61",mCerulean3+mBeRFP,,0.7543006284628245,0.9904076738609112
+"ordinary unmixing, two largest, of 61",mCerulean3+mTFP1,,0.4102441455188039,0.994488333639537
+"ordinary unmixing, two largest, of 61",mCerulean3+EGFP,,0.2473021311239084,0.9905
+"ordinary unmixing, two largest, of 61",mCerulean3+mClover3,,0.19453247582159316,0.9937317175094025
+"ordinary unmixing, two largest, of 61",mCerulean3+mVenus,,0.2722592565596472,0.9977270481272853
+"ordinary unmixing, two largest, of 61",mCerulean3+mOrange2,,0.2969439430919734,0.9945
+"ordinary unmixing, two largest, of 61",mCerulean3+mRuby3,,0.17304605054887054,0.99125
+"ordinary unmixing, two largest, of 61",mCerulean3+mKate2,,0.42445745082237385,0.9869731800766284
+"ordinary unmixing, two largest, of 61",LSSmOrange+mBeRFP,,0.4753641540595045,0.9739507959479016
+"ordinary unmixing, two largest, of 61",LSSmOrange+CyOFP1,,0.3002759062696002,0.98345635021634
+"ordinary unmixing, two largest, of 61",mBeRFP+mTFP1,,0.17048807526787219,0.7997881355932204
+"ordinary unmixing, two largest, of 61",mBeRFP+mClover3,,0.140376814400924,0.9773615415712168
+"ordinary unmixing, two largest, of 61",mBeRFP+mPapaya,,0.2661259899376106,0.9855086848635236
+"ordinary unmixing, two largest, of 61",mBeRFP+mRuby3,,0.1911756185742696,0.9944211994421199
+"ordinary unmixing, two largest, of 61",mBeRFP+miRFP670,,0.40451627558905423,0.9978847170809095
+"ordinary unmixing, two largest, of 61",mTFP1+EGFP,,0.26266429793243873,0.9011124845488258
+"ordinary unmixing, two largest, of 61",mTFP1+CyOFP1,,0.332321342048481,0.9908289875921596
+"ordinary unmixing, two largest, of 61",mTFP1+mClover3,,0.23731674654537954,0.637625
+"ordinary unmixing, two largest, of 61",mTFP1+mVenus,,0.22468909081666646,0.9748333333333333
+"ordinary unmixing, two largest, of 61",mTFP1+mPapaya,,0.49956189766698894,0.9819940876108573
+"ordinary unmixing, two largest, of 61",mTFP1+mOrange2,,0.4275373678608649,0.65975
+"ordinary unmixing, two largest, of 61",mTFP1+mRuby3,,0.3035177387832241,0.7835
+"ordinary unmixing, two largest, of 61",mTFP1+mKate2,,0.5695293247527301,0.9772933696639419
+"ordinary unmixing, two largest, of 61",mTFP1+miRFP670,,0.5361477564301793,0.9854824935952178
+"ordinary unmixing, two largest, of 61",EGFP+mClover3,,0.3244381496237655,0.9980388109000826
+"ordinary unmixing, two largest, of 61",EGFP+mOrange2,,0.4605417170304984,0.9957026214009455
+"ordinary unmixing, two largest, of 61",EGFP+mRuby3,,0.3662924381536211,0.9926039275694976
+"ordinary unmixing, two largest, of 61",EGFP+mKate2,,0.3540366334587689,0.9995
+"ordinary unmixing, two largest, of 61",CyOFP1+mRuby3,,0.2255370396623461,0.9758308157099698
+"ordinary unmixing, two largest, of 61",CyOFP1+mKate2,,0.0638150771449369,0.948
+"ordinary unmixing, two largest, of 61",CyOFP1+mCardinal,,0.23136159064126682,0.9845288326300985
+"ordinary unmixing, two largest, of 61",CyOFP1+miRFP670,,0.5573361217022865,0.9842381786339754
+"ordinary unmixing, two largest, of 61",mClover3+mPapaya,,0.8604864294402266,0.07925
+"ordinary unmixing, two largest, of 61",mClover3+mRuby3,,0.5934086983953647,0.9930686830497795
+"ordinary unmixing, two largest, of 61",mClover3+mCardinal,,0.5011473637617164,0.998
+"ordinary unmixing, two largest, of 61",mClover3+miRFP670,,0.7625669557046292,0.9945
+"ordinary unmixing, two largest, of 61",mPapaya+mCardinal,,0.2510466049643923,0.9979073243647235
+"ordinary unmixing, two largest, of 61",mOrange2+mRuby3,,0.1925214032554664,0.993
+"ordinary unmixing, two largest, of 61",mRuby3+miRFP670,,0.7881500992471538,0.9985
+"ordinary unmixing, two largest, of 61",mKate2+mCardinal,,0.7799221836950351,1.0
 "free mix per cell, of 153",EBFP2+mCerulean3,,0.33434287586321637,0.989247311827957
 "free mix per cell, of 153",EBFP2+mVenus,,0.22030112477284527,0.9983333333333333
 "free mix per cell, of 153",EBFP2+mPapaya,,0.4956071779320836,0.998914223669924
@@ -365,3 +487,125 @@ best possible mix (uses answer),mKate2+mCardinal,0.000645330153420498,0.77992218
 "free mix per cell, of 61",mOrange2+mRuby3,,0.1925214032554664,0.9835
 "free mix per cell, of 61",mRuby3+miRFP670,,0.7881500992471538,0.999
 "free mix per cell, of 61",mKate2+mCardinal,,0.7799221836950351,0.9963954685890835
+"free mix per cell, autofluorescence subtracted, of 153",EBFP2+mCerulean3,,0.33434287586321637,0.989247311827957
+"free mix per cell, autofluorescence subtracted, of 153",EBFP2+mVenus,,0.22030112477284527,0.9983333333333333
+"free mix per cell, autofluorescence subtracted, of 153",EBFP2+mPapaya,,0.4956071779320836,0.998914223669924
+"free mix per cell, autofluorescence subtracted, of 153",EBFP2+mOrange2,,0.16600020940192894,0.9923444976076555
+"free mix per cell, autofluorescence subtracted, of 153",EBFP2+mCardinal,,0.12047775499397495,0.9977528089887641
+"free mix per cell, autofluorescence subtracted, of 153",mTagBFP2+EGFP,,0.39382117613081596,0.994060876020787
+"free mix per cell, autofluorescence subtracted, of 153",mTagBFP2+mKate2,,0.07675634236925387,0.2025531914893617
+"free mix per cell, autofluorescence subtracted, of 153",mTagBFP2+miRFP670,,0.5315907846149037,0.996938775510204
+"free mix per cell, autofluorescence subtracted, of 153",mT-Sapphire+mCerulean3,,0.6001758078690849,0.9975
+"free mix per cell, autofluorescence subtracted, of 153",mT-Sapphire+mTFP1,,0.46808986461807167,0.9802631578947368
+"free mix per cell, autofluorescence subtracted, of 153",mT-Sapphire+mOrange2,,0.4487493387411013,0.995
+"free mix per cell, autofluorescence subtracted, of 153",mT-Sapphire+mKate2,,0.21144867762959207,1.0
+"free mix per cell, autofluorescence subtracted, of 153",mT-Sapphire+mCardinal,,0.7037568237172983,0.982
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+mCerulean3,,0.5654393859156565,0.9977011494252873
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+LSSmOrange,,0.4433815868219445,0.9812734082397003
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+mTFP1,,0.6264819704782968,0.9956331877729258
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+EGFP,,0.3928416398896622,0.9990855052583447
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+CyOFP1,,0.7567872571974875,0.9715
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+mVenus,,0.24545580500745812,1.0
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+mOrange2,,0.5013755999657556,0.9955
+"free mix per cell, autofluorescence subtracted, of 153",mAmetrine+mCardinal,,0.7000965376769688,0.979223125564589
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mBeRFP,,0.7543006284628245,0.988009592326139
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mTFP1,,0.4102441455188039,0.9976116112437994
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+EGFP,,0.2473021311239084,0.993
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mClover3,,0.19453247582159316,0.994985374007522
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mVenus,,0.2722592565596472,0.9980235201106828
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mOrange2,,0.2969439430919734,0.995
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mRuby3,,0.17304605054887054,0.995
+"free mix per cell, autofluorescence subtracted, of 153",mCerulean3+mKate2,,0.42445745082237385,0.98544061302682
+"free mix per cell, autofluorescence subtracted, of 153",LSSmOrange+mBeRFP,,0.4753641540595045,0.9435600578871202
+"free mix per cell, autofluorescence subtracted, of 153",LSSmOrange+CyOFP1,,0.3002759062696002,0.9786205141257317
+"free mix per cell, autofluorescence subtracted, of 153",mBeRFP+mTFP1,,0.17048807526787219,0.9459745762711864
+"free mix per cell, autofluorescence subtracted, of 153",mBeRFP+mClover3,,0.140376814400924,0.966716076000539
+"free mix per cell, autofluorescence subtracted, of 153",mBeRFP+mPapaya,,0.2661259899376106,0.9879900744416873
+"free mix per cell, autofluorescence subtracted, of 153",mBeRFP+mRuby3,,0.1911756185742696,0.9895397489539749
+"free mix per cell, autofluorescence subtracted, of 153",mBeRFP+miRFP670,,0.40451627558905423,0.9968270756213644
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+EGFP,,0.26266429793243873,0.8813349814585909
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+CyOFP1,,0.332321342048481,0.9890307498651322
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mClover3,,0.23731674654537954,0.9635
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mVenus,,0.22468909081666646,0.9688333333333333
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mPapaya,,0.49956189766698894,0.9844127922601451
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mOrange2,,0.4275373678608649,0.99175
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mRuby3,,0.3035177387832241,0.997
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+mKate2,,0.5695293247527301,0.9772933696639419
+"free mix per cell, autofluorescence subtracted, of 153",mTFP1+miRFP670,,0.5361477564301793,0.9914602903501281
+"free mix per cell, autofluorescence subtracted, of 153",EGFP+mClover3,,0.3244381496237655,0.9742981007431875
+"free mix per cell, autofluorescence subtracted, of 153",EGFP+mOrange2,,0.4605417170304984,0.9952728835410399
+"free mix per cell, autofluorescence subtracted, of 153",EGFP+mRuby3,,0.3662924381536211,0.991583779648049
+"free mix per cell, autofluorescence subtracted, of 153",EGFP+mKate2,,0.3540366334587689,0.9995
+"free mix per cell, autofluorescence subtracted, of 153",CyOFP1+mRuby3,,0.2255370396623461,0.978600201409869
+"free mix per cell, autofluorescence subtracted, of 153",CyOFP1+mKate2,,0.0638150771449369,0.8725
+"free mix per cell, autofluorescence subtracted, of 153",CyOFP1+mCardinal,,0.23136159064126682,0.9831223628691983
+"free mix per cell, autofluorescence subtracted, of 153",CyOFP1+miRFP670,,0.5573361217022865,0.9553415061295972
+"free mix per cell, autofluorescence subtracted, of 153",mClover3+mPapaya,,0.8604864294402266,0.987
+"free mix per cell, autofluorescence subtracted, of 153",mClover3+mRuby3,,0.5934086983953647,0.984247006931317
+"free mix per cell, autofluorescence subtracted, of 153",mClover3+mCardinal,,0.5011473637617164,0.9985
+"free mix per cell, autofluorescence subtracted, of 153",mClover3+miRFP670,,0.7625669557046292,0.984
+"free mix per cell, autofluorescence subtracted, of 153",mPapaya+mCardinal,,0.2510466049643923,0.9979073243647235
+"free mix per cell, autofluorescence subtracted, of 153",mOrange2+mRuby3,,0.1925214032554664,0.986
+"free mix per cell, autofluorescence subtracted, of 153",mRuby3+miRFP670,,0.7881500992471538,0.9985
+"free mix per cell, autofluorescence subtracted, of 153",mKate2+mCardinal,,0.7799221836950351,0.9974253347064882
+"free mix per cell, autofluorescence subtracted, of 61",EBFP2+mCerulean3,,0.33434287586321637,0.9973118279569892
+"free mix per cell, autofluorescence subtracted, of 61",EBFP2+mVenus,,0.22030112477284527,0.9983333333333333
+"free mix per cell, autofluorescence subtracted, of 61",EBFP2+mPapaya,,0.4956071779320836,0.9992761491132827
+"free mix per cell, autofluorescence subtracted, of 61",EBFP2+mOrange2,,0.16600020940192894,0.9942583732057416
+"free mix per cell, autofluorescence subtracted, of 61",EBFP2+mCardinal,,0.12047775499397495,0.9977528089887641
+"free mix per cell, autofluorescence subtracted, of 61",mTagBFP2+EGFP,,0.39382117613081596,1.0
+"free mix per cell, autofluorescence subtracted, of 61",mTagBFP2+mKate2,,0.07675634236925387,0.9991489361702127
+"free mix per cell, autofluorescence subtracted, of 61",mTagBFP2+miRFP670,,0.5315907846149037,0.9985969387755103
+"free mix per cell, autofluorescence subtracted, of 61",mT-Sapphire+mCerulean3,,0.6001758078690849,0.9975
+"free mix per cell, autofluorescence subtracted, of 61",mT-Sapphire+mTFP1,,0.46808986461807167,0.9967105263157895
+"free mix per cell, autofluorescence subtracted, of 61",mT-Sapphire+mOrange2,,0.4487493387411013,0.995
+"free mix per cell, autofluorescence subtracted, of 61",mT-Sapphire+mKate2,,0.21144867762959207,1.0
+"free mix per cell, autofluorescence subtracted, of 61",mT-Sapphire+mCardinal,,0.7037568237172983,0.983
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+mCerulean3,,0.5654393859156565,0.9977011494252873
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+LSSmOrange,,0.4433815868219445,0.9812734082397003
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+mTFP1,,0.6264819704782968,0.9956331877729258
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+EGFP,,0.3928416398896622,0.9990855052583447
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+CyOFP1,,0.7567872571974875,0.977
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+mVenus,,0.24545580500745812,1.0
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+mOrange2,,0.5013755999657556,0.996
+"free mix per cell, autofluorescence subtracted, of 61",mAmetrine+mCardinal,,0.7000965376769688,0.997289972899729
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mBeRFP,,0.7543006284628245,0.9904076738609112
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mTFP1,,0.4102441455188039,0.9976116112437994
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+EGFP,,0.2473021311239084,0.9935
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mClover3,,0.19453247582159316,0.994985374007522
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mVenus,,0.2722592565596472,0.9981223441051488
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mOrange2,,0.2969439430919734,0.995
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mRuby3,,0.17304605054887054,0.99725
+"free mix per cell, autofluorescence subtracted, of 61",mCerulean3+mKate2,,0.42445745082237385,0.9923371647509579
+"free mix per cell, autofluorescence subtracted, of 61",LSSmOrange+mBeRFP,,0.4753641540595045,0.9435600578871202
+"free mix per cell, autofluorescence subtracted, of 61",LSSmOrange+CyOFP1,,0.3002759062696002,0.9819292440824637
+"free mix per cell, autofluorescence subtracted, of 61",mBeRFP+mTFP1,,0.17048807526787219,0.9459745762711864
+"free mix per cell, autofluorescence subtracted, of 61",mBeRFP+mClover3,,0.140376814400924,0.97116291604905
+"free mix per cell, autofluorescence subtracted, of 61",mBeRFP+mPapaya,,0.2661259899376106,0.9949379652605459
+"free mix per cell, autofluorescence subtracted, of 61",mBeRFP+mRuby3,,0.1911756185742696,0.995118549511855
+"free mix per cell, autofluorescence subtracted, of 61",mBeRFP+miRFP670,,0.40451627558905423,0.997355896351137
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+EGFP,,0.26266429793243873,0.8990523279769262
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+CyOFP1,,0.332321342048481,0.989929868728646
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mClover3,,0.23731674654537954,0.963625
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mVenus,,0.22468909081666646,0.9956666666666667
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mPapaya,,0.49956189766698894,0.9905939263638807
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mOrange2,,0.4275373678608649,0.99175
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mRuby3,,0.3035177387832241,0.997
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+mKate2,,0.5695293247527301,0.9809264305177112
+"free mix per cell, autofluorescence subtracted, of 61",mTFP1+miRFP670,,0.5361477564301793,0.9923142613151152
+"free mix per cell, autofluorescence subtracted, of 61",EGFP+mClover3,,0.3244381496237655,0.9744013212221305
+"free mix per cell, autofluorescence subtracted, of 61",EGFP+mOrange2,,0.4605417170304984,0.9961323592608509
+"free mix per cell, autofluorescence subtracted, of 61",EGFP+mRuby3,,0.3662924381536211,0.9938791124713083
+"free mix per cell, autofluorescence subtracted, of 61",EGFP+mKate2,,0.3540366334587689,0.9995
+"free mix per cell, autofluorescence subtracted, of 61",CyOFP1+mRuby3,,0.2255370396623461,0.9833836858006042
+"free mix per cell, autofluorescence subtracted, of 61",CyOFP1+mKate2,,0.0638150771449369,0.987
+"free mix per cell, autofluorescence subtracted, of 61",CyOFP1+mCardinal,,0.23136159064126682,0.9831223628691983
+"free mix per cell, autofluorescence subtracted, of 61",CyOFP1+miRFP670,,0.5573361217022865,0.9553415061295972
+"free mix per cell, autofluorescence subtracted, of 61",mClover3+mPapaya,,0.8604864294402266,0.99275
+"free mix per cell, autofluorescence subtracted, of 61",mClover3+mRuby3,,0.5934086983953647,0.9855072463768116
+"free mix per cell, autofluorescence subtracted, of 61",mClover3+mCardinal,,0.5011473637617164,0.9985
+"free mix per cell, autofluorescence subtracted, of 61",mClover3+miRFP670,,0.7625669557046292,0.984
+"free mix per cell, autofluorescence subtracted, of 61",mPapaya+mCardinal,,0.2510466049643923,0.9988041853512706
+"free mix per cell, autofluorescence subtracted, of 61",mOrange2+mRuby3,,0.1925214032554664,0.987
+"free mix per cell, autofluorescence subtracted, of 61",mRuby3+miRFP670,,0.7881500992471538,0.9995
+"free mix per cell, autofluorescence subtracted, of 61",mKate2+mCardinal,,0.7799221836950351,0.9989701338825953
