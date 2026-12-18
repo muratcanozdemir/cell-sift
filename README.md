@@ -22,12 +22,12 @@ Needs `git`, `curl` and [uv](https://docs.astral.sh/uv/). The data download is a
 ./fetch_data.sh
 uv sync
 uv run pytest
-uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover (the last two take a few minutes)
+uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer (some take a few minutes)
 uv run cell-sift site   # rebuild site/data.json
 python3 -m http.server -d site
 ```
 
 ## Licence
 
-Code: [MIT](LICENSE). The third-party data is downloaded, not included: Lu et al. 2025 (GPL-3.0) and DebarcodeR (MIT).
+Code: [MIT](LICENSE). The third-party data is downloaded, not included: Lu et al. 2025 (GPL-3.0), DebarcodeR (MIT) and protein spectra from [FPbase](https://www.fpbase.org).
 `results/` and `site/data.json` are summaries computed from them, plus a small sample of DebarcodeR cells.

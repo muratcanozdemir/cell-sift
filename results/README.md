@@ -24,3 +24,6 @@ These are the outputs of the four analyses, as plain tables. The [dashboard](htt
 | `stress/selection_stability.csv` | accuracy target | pairs kept in every run, and in any |
 | `stress/leftover.csv` | barcode | rejection before and after adding its leftover as a component |
 | `stress/leftover_summary.csv` | correction | the same, over all cells and 3 seeds |
+| `transfer/barcodes.csv` | measured barcode | Förster radius, shift size and match to the transfer signature |
+| `transfer/tests.csv` | test | the energy transfer checks |
+| `transfer/proteins.csv` | protein | the FPbase values used |
