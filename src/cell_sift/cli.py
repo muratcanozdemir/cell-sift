@@ -9,6 +9,7 @@ ANALYSES = {
     "select": "select_set",
     "levels": "jurkat_levels",
     "stress": "stress",
+    "leftover": "leftover",
 }
 
 

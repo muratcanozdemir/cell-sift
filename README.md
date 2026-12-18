@@ -22,7 +22,7 @@ Needs `git`, `curl` and [uv](https://docs.astral.sh/uv/). The data download is a
 ./fetch_data.sh
 uv sync
 uv run pytest
-uv run cell-sift all    # or: axes, predict, select, levels, stress (a few minutes)
+uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover (the last two take a few minutes)
 uv run cell-sift site   # rebuild site/data.json
 python3 -m http.server -d site
 ```

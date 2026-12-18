@@ -22,3 +22,5 @@ These are the outputs of the four analyses, as plain tables. The [dashboard](htt
 | `stress/pool.csv` | reject setting and barcode | recall and purity in a software pool |
 | `stress/selection_seeds.csv` | seed, search and accuracy target | set size and real-data check |
 | `stress/selection_stability.csv` | accuracy target | pairs kept in every run, and in any |
+| `stress/leftover.csv` | barcode | rejection before and after adding its leftover as a component |
+| `stress/leftover_summary.csv` | correction | the same, over all cells and 3 seeds |
