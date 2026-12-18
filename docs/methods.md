@@ -1,0 +1,91 @@
+# Methods and limits
+
+How far apart are the barcodes in 48 detector channels, and which ones overlap?
+
+## Run
+
+See the [root README](../README.md).
+
+Data: `data/lu_repo` is a clone of [birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing](https://github.com/birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing) (GPL-3.0), commit `06f68762250d`. Paper: [Lu et al. 2025](https://doi.org/10.1021/acssynbio.4c00807).
+
+## Method
+
+1. Keep cells whose brightest channel is at least 14,000. Set negative values to 0 and scale each cell to sum to 1, which removes overall brightness. At most 2,000 cells per file.
+2. A barcode is an unordered pair of proteins. Its centre is the mean spectrum.
+3. Fit one Gaussian per barcode, with its own covariance, on one half of the data and test on the other, both ways. Halves are separate files where possible (25 barcodes), otherwise a random split of cells (36).
+
+## Results
+
+- 61 barcodes, 1,830 pairs. 14 pairs have balanced accuracy below 0.90 and 23 below 0.99. None is below 0.75.
+- All 14 pairs below 0.90 involve mTFP1+EGFP. Lu also reports trouble with mTFP1.
+- Picking among all 61 at once: mean recall 0.986 (0.973 split by file, 0.995 split within files).
+- Weakest: mTFP1+EGFP (0.67) and CyOFP1+mRuby3 (0.85).
+- Of 25 barcodes with repeat files, 4 differ more between their own files than from the nearest other barcode: CyOFP1+mRuby3, EGFP+mRuby3, mCerulean3+mRuby3, mBeRFP+mClover3.
+- Protein order can matter: EGFP-mRuby3 and mRuby3-EGFP have clearly different centres (`../results/axes/orders.csv`).
+
+## Limits
+
+- **Do not compare these numbers with the paper's.** Here the classifier learns from each barcode's own cells. Lu decodes from single-protein reference spectra, which is harder. For example, mClover3+mPapaya failed in the paper but is easy to recognise here.
+- Each barcode was transfected and measured separately, not in one pooled sample. Run differences could make barcodes look more distinct than they are, especially for the 36 split within files.
+- No autofluorescence subtraction.
+- The classifier was changed after a first run. A shared-covariance version gave mean recall 0.91 and misread some tight barcodes. The reported figures are therefore somewhat favourable.
+- Instrument gains were set for this experiment, so centres do not carry over to other instruments.
+
+## Outputs
+
+`../results/axes/centres.csv`, `per_barcode.csv`, `pairs.csv`, `orders.csv`, `overlap.png`.
+
+## Intensity-level barcodes (DebarcodeR `jurkatFCB`)
+
+    uv run cell-sift levels
+
+8 Pacific Blue x 6 Pacific Orange levels, 48 wells, 2,000 cells each ([Reisman et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8410645/)). Each feature is standardised. Train and test are random halves of each well.
+
+| Features | 48-way recall | Pairs below 0.90 | Recall, shared covariance: measured centre | predicted centre |
+|---|---|---|---|---|
+| two dyes | 0.69 | 33 | 0.64 | 0.63 |
+| + APC-H7 | 0.93 | 5 | 0.92 | 0.91 |
+| + APC-H7, FSC-A, FSC-W | 0.95 | 3 | 0.94 | 0.93 |
+
+- With two dyes, 32 of the 33 poorly separated pairs differ by both dyes moving in the same direction. Within a well the two dyes correlate at 0.96, so a high-uptake cell looks like the next level up.
+- APC-H7 correlates with them at 0.94. We take it to be reading the constant-level Alexa 750 dye, which makes it a per-cell uptake reference; this is inferred, not confirmed from the file.
+- Predicted centre: a well's position is estimated as row effect + column effect from the other 47 wells. On average little is lost, but some wells drop sharply (`../results/levels/per_well.csv`). This predicts an unused combination of known levels, not a new level.
+- Wells were measured separately, so a truly pooled sample would likely do worse.
+
+## Predicting pairs from single-protein spectra
+
+    uv run cell-sift predict
+
+Reference spectra come only from the 18 single-protein files. "Of 153" means every possible pair is a candidate; "of 61" means only the pairs that were measured.
+
+| How the pair's position is set | Centre error (median cosine distance) | Cell recall of 153 | Cell recall of 61 |
+|---|---|---|---|
+| Equal mix | 0.036 | 0.58 | 0.61 |
+| Weighted by single-protein brightness | 0.031 | 0.49 | 0.56 |
+| Protein weights learned from the other 60 barcodes | 0.010 | 0.69 | 0.77 |
+| Best possible mix (uses the answer) | 0.0006 | 0.90 | 0.93 |
+| No fixed position: each cell gets its own mix | n/a | 0.96 | 0.99 |
+| Measured centres, same cosine matching (for comparison) | n/a | n/a | 0.93 |
+
+- A measured pair is very nearly a straight mix of its two proteins. What cannot be predicted well is the proportion.
+- Letting each cell choose its own proportion avoids that problem, and uses no barcode data at all.
+- The main failure is mTagBFP2+mKate2 (0.16): its signal is about 92% mKate2, and 79% of its cells are read as mBeRFP+mKate2. Lu also reports reduced performance for it.
+- Not a like-for-like comparison with Lu's decoder, which thresholds each protein. For example, mClover3+mPapaya failed there and reaches 0.97 here.
+- The decoder is told every cell carries two different proteins. It was not tested on cells with one, or three or more.
+- References and barcodes come from the same study and instrument. No autofluorescence subtraction.
+
+## Scoring all 153 pairs and picking a distinct set
+
+    uv run cell-sift select
+
+Cells for every pair are made by blending two real single-protein cells, with proportions borrowed from the measured pairs. They are decoded with the free-mix decoder. The worst pair is dropped until all survivors reach a threshold. The search is greedy, so larger sets may exist. Thresholds apply to simulated cells.
+
+| Threshold | Set size | Measured members | Of those, reaching it on real cells | Real mean recall, selected | Real mean recall, random sets of same size |
+|---|---|---|---|---|---|
+| 0.90 | 147 | 59 | 57 | 0.972 | 0.965 |
+| 0.95 | 133 | 52 | 49 | 0.971 | 0.966 |
+| 0.99 | 49 | 20 | 16 | 0.995 | 0.984 |
+
+**Do not treat a set as guaranteed.** On the 61 measured pairs the simulation matches the average (0.968 simulated, 0.964 real) but ranks pairs only loosely (rank correlation 0.47). It gave mTagBFP2+mKate2 0.99; real cells give 0.16. In that pair one protein supplies about 92% of the signal, and a simulation that borrows proportions from other pairs cannot foresee that.
+
+Outputs in `../results/select/`: `set_90.csv`, `set_95.csv`, `set_99.csv`, `all_pairs.csv`, `simulation_check.csv`, `summary.csv`.

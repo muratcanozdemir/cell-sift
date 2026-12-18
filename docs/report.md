@@ -1,0 +1,53 @@
+# Flow cytometry barcodes as vectors: what we found
+
+Exploratory work, December 2026. Not a systematic review and not peer reviewed.
+
+[Interactive dashboard](https://muratcanozdemir.github.io/cell-sift/)
+
+## Question
+
+Barcodes can be written as vectors. Can published ones be put in a common space, compared, and used to find redundant designs and gaps?
+
+## Short answer
+
+- **Within one study and instrument: largely yes.** Barcodes separate well, and unmeasured two-protein barcodes can be decoded from single-protein spectra.
+- **Across studies: not shown.** The sources examined share neither labels nor instrument.
+- **Finding gaps: only as a shortlist.** How much of each protein a new pair produces is not predicted, and this can decide whether it works.
+
+## Literature
+
+A quick scan (8 searches, at most 3 results each) found embeddings of cells and specimens (FATE, GPCT) and design work on single barcode libraries. It returned nothing that compares barcode schemes across publications, which does not show that no such work exists. See [literature-review.md](literature-review.md).
+
+## Data
+
+| Source | Barcode type | Used for |
+|---|---|---|
+| [Lu et al. 2025](https://doi.org/10.1021/acssynbio.4c00807) | Pairs of 18 fluorescent proteins, 48-channel spectral | 61 measured pairs, 18 single proteins |
+| [Reisman et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8410645/) (`jurkatFCB`) | 8 x 6 intensity levels of two dyes | 48 wells, 2,000 cells each |
+
+[Akkaya et al. 2016](https://doi.org/10.4049/jimmunol.1600727) gives a code design but no downloadable per-cell data in the text retrieved. Junker et al. 2022 could not be read. See [common-axes-check.md](common-axes-check.md) and [more-data.md](more-data.md).
+
+## Results
+
+Methods, full tables and limits are in [methods.md](methods.md).
+
+**1. Measured protein pairs separate well.** Mean recall among 61 is 0.986. All 14 pairs below 0.90 pairwise accuracy involve mTFP1+EGFP. Of 25 pairs with repeat files, 4 differ more between their own files than from their nearest neighbour.
+
+**2. Unmeasured pairs can be decoded, but not placed as points.** A measured pair is close to a straight blend of its two proteins, but the proportion is hard to predict. Decoding with one fixed predicted position per pair reaches at best 0.77 among 61. Letting each cell have its own proportion reaches 0.99 among 61 and 0.96 among all 153, using single-protein spectra only. A barcode here is better seen as a line segment than a point.
+
+**3. Intensity-level codes suffer from shared uptake.** With two dyes, 48-way recall is 0.69, and 32 of the 33 poorly separated pairs differ by both dyes moving together. Adding a third channel as an uptake reference gives 0.93. That the channel reads the constant third dye is our inference.
+
+**4. A distinct set can be shortlisted, not guaranteed.** Greedy selection on simulated cells keeps 133 of 153 pairs at a 0.95 threshold and 49 at 0.99. On real data, 49 of 52 and 16 of 20 measured members meet the threshold. The simulation gave mTagBFP2+mKate2 0.99; real cells give 0.16, because one protein supplies about 92% of its signal.
+
+## Limits
+
+- Every sample was measured separately, not pooled, so results are probably optimistic.
+- References and test data come from the same study and instrument.
+- No autofluorescence subtraction.
+- The classifier for result 1 was changed after a first run gave worse results.
+
+## If continued
+
+1. Get expression per protein and position, or measure each new pair briefly: this is the missing input for gap finding.
+2. Find a second spectral dataset with per-cell data, on another instrument, to test whether anything carries over.
+3. Test on a truly pooled sample.

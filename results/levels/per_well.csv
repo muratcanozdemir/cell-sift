@@ -1,0 +1,145 @@
+features,row,col,recall,recall_predicted_centre
+two dyes,1,1,0.758,0.729
+two dyes,1,2,0.6695,0.658
+two dyes,1,3,0.7615000000000001,0.7424999999999999
+two dyes,1,4,0.713,0.7304999999999999
+two dyes,1,5,0.6735,0.6655
+two dyes,1,6,0.9884999999999999,0.9915
+two dyes,2,1,0.7064999999999999,0.7404999999999999
+two dyes,2,2,0.6225,0.395
+two dyes,2,3,0.6910000000000001,0.4855
+two dyes,2,4,0.4285,0.46599999999999997
+two dyes,2,5,0.481,0.477
+two dyes,2,6,0.7715000000000001,0.687
+two dyes,3,1,0.8015,0.8105
+two dyes,3,2,0.5660000000000001,0.432
+two dyes,3,3,0.5325,0.487
+two dyes,3,4,0.512,0.511
+two dyes,3,5,0.7325,0.5265
+two dyes,3,6,0.7725,0.756
+two dyes,4,1,0.7435,0.7255
+two dyes,4,2,0.7115,0.521
+two dyes,4,3,0.645,0.5135000000000001
+two dyes,4,4,0.6605000000000001,0.5195000000000001
+two dyes,4,5,0.595,0.4455
+two dyes,4,6,0.657,0.7184999999999999
+two dyes,5,1,0.92,0.787
+two dyes,5,2,0.7075,0.47250000000000003
+two dyes,5,3,0.6579999999999999,0.5335000000000001
+two dyes,5,4,0.7104999999999999,0.627
+two dyes,5,5,0.648,0.5455000000000001
+two dyes,5,6,0.7155,0.7144999999999999
+two dyes,6,1,0.7164999999999999,0.6985
+two dyes,6,2,0.583,0.47350000000000003
+two dyes,6,3,0.706,0.5885
+two dyes,6,4,0.705,0.519
+two dyes,6,5,0.72,0.6105
+two dyes,6,6,0.746,0.779
+two dyes,7,1,0.96,0.964
+two dyes,7,2,0.6425000000000001,0.47850000000000004
+two dyes,7,3,0.618,0.5305
+two dyes,7,4,0.6525000000000001,0.585
+two dyes,7,5,0.5285,0.46299999999999997
+two dyes,7,6,0.7444999999999999,0.8055
+two dyes,8,1,0.9555,0.978
+two dyes,8,2,0.313,0.6645000000000001
+two dyes,8,3,0.603,0.597
+two dyes,8,4,0.763,0.6795
+two dyes,8,5,0.8465,0.665
+two dyes,8,6,0.805,0.767
++ reference dye,1,1,0.8755,0.613
++ reference dye,1,2,0.9724999999999999,0.979
++ reference dye,1,3,0.953,0.966
++ reference dye,1,4,0.9430000000000001,0.964
++ reference dye,1,5,0.9555,0.9584999999999999
++ reference dye,1,6,0.99,0.9924999999999999
++ reference dye,2,1,0.972,0.9775
++ reference dye,2,2,0.8514999999999999,0.8465
++ reference dye,2,3,0.953,0.9555
++ reference dye,2,4,0.918,0.913
++ reference dye,2,5,0.9135,0.8725
++ reference dye,2,6,0.979,0.988
++ reference dye,3,1,0.961,0.9724999999999999
++ reference dye,3,2,0.9195,0.9235
++ reference dye,3,3,0.9245000000000001,0.896
++ reference dye,3,4,0.9504999999999999,0.9475
++ reference dye,3,5,0.9555,0.9464999999999999
++ reference dye,3,6,0.972,0.9804999999999999
++ reference dye,4,1,0.9524999999999999,0.8705
++ reference dye,4,2,0.9385,0.923
++ reference dye,4,3,0.9295,0.92
++ reference dye,4,4,0.929,0.9185000000000001
++ reference dye,4,5,0.9355,0.9339999999999999
++ reference dye,4,6,0.9410000000000001,0.9544999999999999
++ reference dye,5,1,0.9135,0.7235
++ reference dye,5,2,0.9435,0.9225000000000001
++ reference dye,5,3,0.9365,0.881
++ reference dye,5,4,0.957,0.957
++ reference dye,5,5,0.921,0.8865000000000001
++ reference dye,5,6,0.957,0.9425
++ reference dye,6,1,0.97,0.978
++ reference dye,6,2,0.835,0.7845
++ reference dye,6,3,0.915,0.87
++ reference dye,6,4,0.9555,0.956
++ reference dye,6,5,0.928,0.8625
++ reference dye,6,6,0.952,0.944
++ reference dye,7,1,0.966,0.9704999999999999
++ reference dye,7,2,0.93,0.922
++ reference dye,7,3,0.9475,0.96
++ reference dye,7,4,0.8654999999999999,0.7484999999999999
++ reference dye,7,5,0.896,0.885
++ reference dye,7,6,0.927,0.8835
++ reference dye,8,1,0.967,0.976
++ reference dye,8,2,0.735,0.7455
++ reference dye,8,3,0.956,0.955
++ reference dye,8,4,0.9684999999999999,0.9755
++ reference dye,8,5,0.886,0.727
++ reference dye,8,6,0.9564999999999999,0.967
++ reference and size,1,1,0.921,0.65
++ reference and size,1,2,0.971,0.978
++ reference and size,1,3,0.9535,0.966
++ reference and size,1,4,0.9484999999999999,0.9624999999999999
++ reference and size,1,5,0.956,0.9564999999999999
++ reference and size,1,6,0.993,0.991
++ reference and size,2,1,0.973,0.9795
++ reference and size,2,2,0.886,0.8825000000000001
++ reference and size,2,3,0.959,0.9604999999999999
++ reference and size,2,4,0.926,0.926
++ reference and size,2,5,0.935,0.9055
++ reference and size,2,6,0.982,0.9904999999999999
++ reference and size,3,1,0.963,0.97
++ reference and size,3,2,0.923,0.9325000000000001
++ reference and size,3,3,0.952,0.9345
++ reference and size,3,4,0.95,0.9624999999999999
++ reference and size,3,5,0.9544999999999999,0.9595
++ reference and size,3,6,0.9804999999999999,0.988
++ reference and size,4,1,0.953,0.9165000000000001
++ reference and size,4,2,0.9484999999999999,0.951
++ reference and size,4,3,0.948,0.9445
++ reference and size,4,4,0.945,0.9325000000000001
++ reference and size,4,5,0.9424999999999999,0.942
++ reference and size,4,6,0.9655,0.979
++ reference and size,5,1,0.9275,0.812
++ reference and size,5,2,0.9555,0.9455
++ reference and size,5,3,0.9584999999999999,0.9315
++ reference and size,5,4,0.957,0.9575
++ reference and size,5,5,0.941,0.9275
++ reference and size,5,6,0.979,0.9735
++ reference and size,6,1,0.9615,0.9755
++ reference and size,6,2,0.903,0.8505
++ reference and size,6,3,0.95,0.9415
++ reference and size,6,4,0.954,0.959
++ reference and size,6,5,0.9355,0.9410000000000001
++ reference and size,6,6,0.985,0.9784999999999999
++ reference and size,7,1,0.963,0.971
++ reference and size,7,2,0.938,0.947
++ reference and size,7,3,0.9624999999999999,0.968
++ reference and size,7,4,0.89,0.7755000000000001
++ reference and size,7,5,0.919,0.921
++ reference and size,7,6,0.959,0.965
++ reference and size,8,1,0.972,0.9804999999999999
++ reference and size,8,2,0.779,0.7615000000000001
++ reference and size,8,3,0.96,0.9604999999999999
++ reference and size,8,4,0.9704999999999999,0.982
++ reference and size,8,5,0.912,0.7505
++ reference and size,8,6,0.9855,0.993

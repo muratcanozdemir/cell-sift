@@ -1,0 +1,97 @@
+"""The analysis functions on small synthetic inputs. No downloaded data needed."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from cell_sift import barcode_axes as axes
+from cell_sift import jurkat_levels, predict_pairs, select_set
+
+
+def references(seed=0):
+    r = np.random.default_rng(seed).random((18, 48)) ** 4
+    return r / r.sum(axis=1, keepdims=True)
+
+
+def test_load_spectra_drops_dim_cells_clips_and_normalises(tmp_path):
+    bright = np.full(48, 100.0)
+    bright[0], bright[1] = 20_000, -50
+    dim = np.full(48, 100.0)
+    path = tmp_path / "cells.csv"
+    # Columns reversed on disk: the loader must reorder them by name
+    pd.DataFrame([bright, dim], columns=axes.CHANNELS)[axes.CHANNELS[::-1]].to_csv(path, index=False)
+    x = axes.load_spectra(path)
+    assert x.shape == (1, 48)
+    assert x.sum() == pytest.approx(1)
+    assert x[0].argmax() == 0 and x[0, 1] == 0
+
+
+def test_split_halves_keeps_files_apart_when_it_can():
+    rng = np.random.default_rng(0)
+    files = [np.full((200, 2), 1.0), np.full((150, 2), 2.0), np.full((60, 2), 3.0)]
+    a, b, how = axes.split_halves(files, rng)
+    assert how == "separate files"
+    assert not set(a[:, 0]) & set(b[:, 0])
+    assert len(a) + len(b) == 410
+
+
+def test_split_halves_falls_back_to_cells_for_one_file():
+    x = np.arange(300.0).reshape(150, 2)
+    a, b, how = axes.split_halves([x], np.random.default_rng(0))
+    assert how == "same file(s)"
+    assert sorted(np.vstack([a, b])[:, 0]) == sorted(x[:, 0])
+
+
+def test_recalls_separable_versus_identical():
+    rng = np.random.default_rng(0)
+
+    def halves(mean):
+        return rng.normal(mean, 1, (500, 3)), rng.normal(mean, 1, (500, 3))
+
+    assert axes.recalls([halves(0), halves(10)]).min() > 0.99
+    assert axes.recalls([halves(0), halves(0)]).mean() == pytest.approx(0.5, abs=0.05)
+
+
+def test_additive_prediction_recovers_an_additive_grid():
+    rng = np.random.default_rng(0)
+    rows, cols = rng.random((8, 3)), rng.random((6, 3))
+    wells = [(r, c) for r in range(8) for c in range(6)]
+    means = np.array([rows[r] + cols[c] for r, c in wells])
+    truth = means[13].copy()
+    means[13] = 99  # the held-out well must not influence its own prediction
+    assert jurkat_levels.additive_prediction(means, wells, 13) == pytest.approx(truth)
+
+
+def test_free_mix_decodes_blends_at_any_proportion():
+    refs = references()
+    pairs = [(0, 1), (2, 3), (4, 5), (0, 2)]
+    for k, pair in enumerate(pairs):
+        x = np.array([predict_pairs.mix(refs, pair, w) for w in (0.1, 0.5, 0.9)])
+        assert (predict_pairs.free_mix_predict(x, refs, pairs) == k).all()
+
+
+def test_residuals_agree_with_free_mix_decoder():
+    refs = references()
+    x = np.random.default_rng(1).dirichlet(np.ones(48), 50)
+    nearest = select_set.residuals(x, refs).argmin(axis=1)
+    assert (nearest == predict_pairs.free_mix_predict(x, refs, select_set.LIBRARY)).mean() > 0.95
+
+
+def test_fitted_shares_learns_strengths_without_the_held_out_pair():
+    strength = np.linspace(-1, 1, 18)
+    share = {p: 1 / (1 + np.exp(strength[p[1]] - strength[p[0]])) for p in select_set.LIBRARY}
+    held = (0, 17)
+    fitted = predict_pairs.fitted_shares(share, held, [held])[held]
+    assert fitted == pytest.approx(share[held], abs=0.05)
+    assert predict_pairs.fitted_shares({**share, held: 0.98}, held, [held])[held] == fitted
+
+
+def test_select_drops_the_confusable_pair_and_keeps_the_rest():
+    n = len(select_set.LIBRARY)
+    dist = [np.ones((10, n)) for _ in range(n)]
+    for k in range(n):
+        dist[k][:, k] = 0
+    dist[7][:, 3] = -1  # every cell of pair 7 looks like pair 3
+    chosen, recall = select_set.select(dist, 0.9)
+    assert chosen == [k for k in range(n) if k != 7]
+    assert recall.min() == 1
