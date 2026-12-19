@@ -1,6 +1,6 @@
 # Result tables
 
-These are the outputs of the four analyses, as plain tables. The [dashboard](https://muratcanozdemir.github.io/cell-sift/) draws most of them.
+These are the outputs of the analyses, as plain tables. The [dashboard](https://muratcanozdemir.github.io/cell-sift/) draws most of them.
 "Recall" is the share of a barcode's cells that are read as that barcode.
 
 | File | One row per | Says |
@@ -27,3 +27,7 @@ These are the outputs of the four analyses, as plain tables. The [dashboard](htt
 | `transfer/barcodes.csv` | measured barcode | Förster radius, shift size and match to the transfer signature |
 | `transfer/tests.csv` | test | the energy transfer checks |
 | `transfer/proteins.csv` | protein | the FPbase values used |
+| `network/rejection.csv` | setting, method and kind of cell | share handled correctly and rejected over 5 seeds |
+| `network/embedding.png` | | t-SNE of the network's embedding |
+| `stoich/rejection.csv` | run, setting, method and kind of cell | StoichRNA: share handled correctly and rejected over 3 seeds |
+| `stoich/gating.csv` | run and number of markers | sample cells gated as carrying that many |
