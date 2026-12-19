@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from cell_sift import barcode_axes as axes
-from cell_sift import jurkat_levels, leftover, predict_pairs, select_set, stress, transfer
+from cell_sift import jurkat_levels, leftover, network, predict_pairs, select_set, stress, transfer
 
 
 def references(seed=0):
@@ -177,3 +177,41 @@ def test_forster_radius_is_larger_when_emission_overlaps_excitation():
     donor = {"emission": peak(500), "quantum_yield": 0.6}
     near, far = ({"excitation": peak(nm), "extinction": 50_000} for nm in (505, 650))
     assert transfer.forster_radius(donor, near) > 2 * transfer.forster_radius(donor, far)
+
+
+def test_network_blends_have_shares_that_match_their_protein_count():
+    pool = [np.tile(r, (5, 1)) for r in references()]
+    totals = [np.full(5, k + 1.0) for k in range(18)]
+    x, share, count, bright = network.blends(np.random.default_rng(0), pool, totals, 200)
+    assert ((share > 0).sum(axis=1) == count).all()
+    assert share.sum(axis=1) == pytest.approx(1)
+    assert x == pytest.approx(share @ references())
+    assert bright == pytest.approx(share @ np.arange(1.0, 19))
+
+
+@pytest.mark.parametrize("variant", network.VARIANTS)
+def test_every_network_variant_learns_to_name_clean_single_proteins(variant):
+    refs = references()
+    pool = [np.tile(r, (5, 1)) for r in refs]
+    totals = [np.ones(5)] * 18
+
+    def scale(bright):
+        return bright - 1
+
+    params = network.train(np.random.default_rng(0), variant, pool, totals, refs, scale, steps=600)
+    s = network.scores(params, variant, refs, np.ones(18), refs, scale)
+    assert (s["one"] == np.arange(18)).mean() > 0.9
+
+
+def test_network_rules_call_single_pair_and_reject():
+    s = {"pair": np.array([4, 4, 4]), "one": np.array([2, 2, 2]), "second": np.array([0.0, 1.0, 1.0]),
+         "third": np.array([0.0, 0.0, 1.0]), "misfit": np.zeros(3)}
+    limits = {"single": 0.5, "third": 0.5, "misfit": np.inf}
+    assert network.classify(s, limits).tolist() == [network.SINGLE + 2, 4, network.REJECT]
+
+
+def test_triples_brightness_does_not_change_the_cells():
+    pool = [np.tile(r, (5, 1)) for r in references()]
+    plain = stress.make_triples(pool, references(), 20, np.random.default_rng(0))
+    x, bright = stress.make_triples(pool, references(), 20, np.random.default_rng(0), totals=[np.ones(5)] * 18)
+    assert (x == plain).all() and bright == pytest.approx(1)

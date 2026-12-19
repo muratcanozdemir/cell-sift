@@ -176,3 +176,35 @@ Outputs in `../results/stress/`: `leftover.csv`, `leftover_summary.csv`.
 - The signature takes emission shapes from the single-protein references, so a wrong reference affects this test too.
 
 Outputs in `../results/transfer/`: `barcodes.csv`, `tests.csv`, `proteins.csv`.
+
+## Neural decoders with a reject option
+
+    uv run cell-sift network
+
+Small networks (three hidden layers of 256, 256 and 32) trained only on blends of one, two or three real single-protein cells. The split is that of the reject option above; the calibration half is split again, 80% for training and 20% for thresholds. No barcode cell is used until testing. 5 seeds.
+
+Variants: **base** has one output per protein. **unmixing** outputs each protein's share and must rebuild the spectrum from references it may correct. **brightness** also sees the cell's total signal. **count** has a separate output for the number of proteins.
+
+Share of cells handled correctly (for three proteins, rejected):
+
+| Cells | Setting | Free mix | Base | Unmixing | Brightness | Count |
+|---|---|---|---|---|---|---|
+| pair, real | lenient | 0.81 | 0.94 | 0.90 | 0.95 | 0.90 |
+| pair, real | strict | 0.74 | 0.86 | 0.82 | 0.88 | 0.82 |
+| pair, simulated | lenient | 0.96 | 0.98 | 0.96 | 0.98 | 0.97 |
+| pair, simulated | strict | 0.90 | 0.93 | 0.87 | 0.94 | 0.90 |
+| one protein | lenient | 0.95 | 0.95 | 0.95 | 0.95 | 0.95 |
+| one protein | strict | 0.98 | 0.99 | 0.98 | 0.99 | 0.99 |
+| three proteins | lenient | 0.87 | 0.82 | 0.63 | 0.82 | 0.73 |
+| three proteins | strict | 0.93 | 0.92 | 0.82 | 0.93 | 0.86 |
+| three proteins, uneven shares | lenient | 0.69 | 0.63 | 0.40 | 0.63 | 0.53 |
+| three proteins, uneven shares | strict | 0.78 | 0.75 | 0.59 | 0.76 | 0.69 |
+
+- **Base, strict, beats free mix, lenient,** on real pairs (0.86 against 0.81), one protein (0.99 against 0.95) and three proteins (0.92 against 0.87; uneven 0.75 against 0.69). It is worse on simulated pairs (0.93 against 0.96).
+- **None of the three variants clearly improves on base.** Unmixing and count are worse. Its corrections can only be learned from blends, which contain none of the shifts seen in real pairs; its loss weights were not tuned.
+- **Brightness adds little and cannot be checked.** Simulated cells take a weighted average of their parents' brightness, which is an assumption. Tripling the brightness of three-protein cells changes little (lenient 0.82 to 0.79).
+- Three-protein cells are all simulated, much as in training. "Uneven shares" draws the proportions differently and every method does worse on it. Real three-protein cells are needed.
+- An earlier trial, not part of the code, added the free-mix decoder's misfit and third-protein rules on top of the base network: at the lenient setting three-protein rejection rose from 0.82 to 0.91, but real pairs fell from 0.94 to 0.82. Random channel shifts in training made three-protein rejection worse.
+- The figure in the README comes from a first run of the base network. Rerunning redraws it with a different layout.
+
+Outputs in `../results/network/`: `rejection.csv`, `embedding.png`.

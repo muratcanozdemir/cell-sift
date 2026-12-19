@@ -47,6 +47,8 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **8. Energy transfer does not explain the shifts in general.** Shift size does not track the Förster radius of the two proteins, and most shifts point away from where transfer would put them. mTagBFP2+mKate2 is the exception and matches closely, but it is one construct in one file. The proteins are expressed as separate chains, so transfer was not expected to be common.
 
+**9. A small network rejects better than the fit-based rule.** Trained only on blends of single-protein cells, at its strict setting it keeps 86% of real pair cells (against 81%) while rejecting 92% of simulated three-protein cells (against 87%). Adding brightness, an unmixing design or a separate protein count did not clearly improve it. The three-protein cells are simulated.
+
 ## Limits
 
 - Every sample was measured separately, not pooled, so results are probably optimistic.

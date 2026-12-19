@@ -81,14 +81,24 @@ def outcomes(label, truth):
     }
 
 
-def make_triples(pool, refs, n, rng):
+def make_triples(pool, refs, n, rng, alpha=2, totals=None):
+    """Three-protein cells blended from real single-protein cells; `alpha` sets how even the shares are.
+
+    With `totals` (brightness of every cell in `pool`), the blended brightness is returned as well.
+    """
     members = np.array([rng.choice(18, 3, replace=False) for _ in range(n)])
-    cells = [np.array([pool[k][rng.integers(len(pool[k]))] for k in column]) for column in members.T]
-    weights = rng.dirichlet([2, 2, 2], n)
+    picks = [[rng.integers(len(pool[k])) for k in column] for column in members.T]
+    cells = [np.array([pool[k][i] for k, i in zip(column, pick)]) for column, pick in zip(members.T, picks)]
+    weights = rng.dirichlet([alpha] * 3, n)
     noise = sum(w[:, None] * (c - refs[m]) for c, m, w in zip(cells, members.T, weights.T))
     signal = sum(w[:, None] * refs[m] for m, w in zip(members.T, weights.T))
     x = np.clip(signal + noise / np.sqrt((weights**2).sum(axis=1))[:, None], 0, None)
-    return x / x.sum(axis=1, keepdims=True)
+    x = x / x.sum(axis=1, keepdims=True)
+    if totals is None:
+        return x
+    bright = sum(w * np.array([totals[k][i] for k, i in zip(column, pick)])
+                 for column, pick, w in zip(members.T, picks, weights.T))
+    return x, bright
 
 
 def prepare(seed, singles):

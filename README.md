@@ -4,6 +4,12 @@ Can flow cytometry barcodes be treated as vectors, compared, and searched for ga
 
 **[Interactive dashboard](https://muratcanozdemir.github.io/cell-sift/)** · [Report](docs/report.md) · [Methods and limits](docs/methods.md)
 
+## What a network sees
+
+![t-SNE of the network's embedding: real pairs form separate islands](results/network/embedding.png)
+
+A small network trained only on blends of single-protein cells, shown on cells it did not train on. Distances between islands carry no meaning. As a rejector it keeps more real pair cells than the free-mix decoder; see [methods](docs/methods.md#neural-decoders-with-a-reject-option).
+
 ## Layout
 
 | Path | Contents |
@@ -22,7 +28,7 @@ Needs `git`, `curl` and [uv](https://docs.astral.sh/uv/). The data download is a
 ./fetch_data.sh
 uv sync
 uv run pytest
-uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer (some take a few minutes)
+uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer, network (some take several minutes)
 uv run cell-sift site   # rebuild site/data.json
 python3 -m http.server -d site
 ```
