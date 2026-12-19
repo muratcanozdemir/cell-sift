@@ -180,11 +180,7 @@ def run(seed):
         # Lu's scores, with references and thresholds from the same calibration cells as the others.
         # Their rule works on intensities, so each spectrum is scaled back by the cell's brightness.
         singles, totals = network.load_singles(), network.load_totals()
-        order = np.random.default_rng(seed)  # replays the split made inside stress.prepare
-        cal = []
-        for x, t in zip(singles, totals):
-            half = np.array_split(order.permutation(len(x)), 2)[0]
-            cal.append(x[half] * t[half][:, None])
+        cal = [x[half] * t[half][:, None] for x, t, (half, _) in zip(singles, totals, d["split"])]
         lu_refs = lu_references(cal, axes.load_raw(axes.DATA / "pos_pR_fp/00.unstained.csv"))
         thresholds = lu_thresholds(cal, lu_refs)
 

@@ -189,23 +189,23 @@ Share of cells handled correctly (for three proteins, rejected):
 
 | Cells | Setting | Free mix | Base | Unmixing | Brightness | Count |
 |---|---|---|---|---|---|---|
-| pair, real | lenient | 0.81 | 0.94 | 0.90 | 0.95 | 0.90 |
-| pair, real | strict | 0.74 | 0.86 | 0.82 | 0.88 | 0.82 |
-| pair, simulated | lenient | 0.96 | 0.98 | 0.96 | 0.98 | 0.97 |
-| pair, simulated | strict | 0.90 | 0.93 | 0.87 | 0.94 | 0.90 |
+| pair, real | lenient | 0.81 | 0.93 | 0.90 | 0.94 | 0.91 |
+| pair, real | strict | 0.74 | 0.85 | 0.83 | 0.87 | 0.83 |
+| pair, simulated | lenient | 0.96 | 0.98 | 0.97 | 0.98 | 0.98 |
+| pair, simulated | strict | 0.90 | 0.94 | 0.88 | 0.94 | 0.92 |
 | one protein | lenient | 0.95 | 0.95 | 0.95 | 0.95 | 0.95 |
 | one protein | strict | 0.98 | 0.99 | 0.98 | 0.99 | 0.99 |
-| three proteins | lenient | 0.87 | 0.82 | 0.63 | 0.82 | 0.73 |
-| three proteins | strict | 0.93 | 0.92 | 0.82 | 0.93 | 0.86 |
-| three proteins, uneven shares | lenient | 0.69 | 0.63 | 0.40 | 0.63 | 0.53 |
-| three proteins, uneven shares | strict | 0.78 | 0.75 | 0.59 | 0.76 | 0.69 |
+| three proteins | lenient | 0.87 | 0.86 | 0.65 | 0.87 | 0.78 |
+| three proteins | strict | 0.93 | 0.93 | 0.83 | 0.94 | 0.89 |
+| three proteins, uneven shares | lenient | 0.69 | 0.66 | 0.41 | 0.68 | 0.58 |
+| three proteins, uneven shares | strict | 0.78 | 0.76 | 0.60 | 0.78 | 0.71 |
 
-- **Base, strict, beats free mix, lenient,** on real pairs (0.86 against 0.81), one protein (0.99 against 0.95) and three proteins (0.92 against 0.87; uneven 0.75 against 0.69). It is worse on simulated pairs (0.93 against 0.96).
+- **Base, strict, beats free mix, lenient,** on real pairs (0.85 against 0.81), one protein (0.99 against 0.95) and three proteins (0.93 against 0.87; uneven 0.76 against 0.69). It is worse on simulated pairs (0.94 against 0.96).
+- **Training blends have their scatter scaled back up after averaging,** like the test cells. An earlier run without this gave nearly the same result at matched cost (three proteins rejected at 0.90 real pairs correct: 0.90 then, 0.91 now). At the fixed settings it moved along the trade-off: more three-protein cells rejected, fewer real pairs kept.
 - **None of the three variants clearly improves on base.** Unmixing and count are worse. Its corrections can only be learned from blends, which contain none of the shifts seen in real pairs; its loss weights were not tuned.
-- **Brightness adds little and cannot be checked.** Simulated cells take a weighted average of their parents' brightness, which is an assumption. Tripling the brightness of three-protein cells changes little (lenient 0.82 to 0.79).
+- **Brightness adds little and cannot be checked.** Simulated cells take a weighted average of their parents' brightness, which is an assumption. Tripling the brightness of three-protein cells changes little (lenient 0.87 to 0.85).
 - Three-protein cells are all simulated, much as in training. "Uneven shares" draws the proportions differently and every method does worse on it. Real three-protein cells are needed.
-- An earlier trial, not part of the code, added the free-mix decoder's misfit and third-protein rules on top of the base network: at the lenient setting three-protein rejection rose from 0.82 to 0.91, but real pairs fell from 0.94 to 0.82. Random channel shifts in training made three-protein rejection worse.
-- The figure in the README comes from a first run of the base network. Rerunning redraws it with a different layout.
+- An earlier trial, not part of the code and run before the scatter was scaled back up, added the free-mix decoder's misfit and third-protein rules on top of the base network: at the lenient setting three-protein rejection rose from 0.82 to 0.91, but real pairs fell from 0.94 to 0.82. Random channel shifts in training made three-protein rejection worse.
 
 Outputs in `../results/network/`: `rejection.csv`, `embedding.png`.
 
@@ -266,8 +266,8 @@ Lu's classification, re-implemented from steps 1, 2, 4, 6 and 11 of their code: 
 |---|---|---|---|
 | 0.80 | 0.88 | 0.96 | 0.70 |
 | 0.85 | 0.80 | 0.94 | 0.60 |
-| 0.90 | 0.66 | 0.90 | 0.43 |
-| 0.90, uneven shares | 0.47 | 0.72 | 0.29 |
+| 0.90 | 0.66 | 0.91 | 0.43 |
+| 0.90, uneven shares | 0.47 | 0.73 | 0.29 |
 
 - **The network is ahead at every point in this table.** Below about 0.7 pair cells correct the free mix rejects as much or more (`curves.png`). The three-protein cells are simulated in the same way as its training cells, which favours it.
 - **Lu's pipeline has no reject option.** The scores here are our extension: a high third score rejects. Six variants were tried (the third score alone, over the first or over the second; with or without a single-protein call), and the column shows the best at each point, chosen on test results, which favours it. It says nothing against their method for what it was built to do.

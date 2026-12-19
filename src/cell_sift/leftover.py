@@ -83,7 +83,7 @@ def rejected_after(x, f, plain, refs, pair, limits, rows, extras):
 
 
 def run_seed(seed, singles):
-    rng, _, test, refs, cal_singles, cal_pairs = stress.prepare(seed, singles)
+    rng, _, _, test, refs, cal_singles, cal_pairs = stress.prepare(seed, singles)
     limits = stress.calibrate(cal_singles, cal_pairs, stress.LEVELS["lenient"])
     files = load_files(rng)
     offsets = {pair: mean_leftover(np.vstack(v), refs, pair) for pair, v in files.items()}

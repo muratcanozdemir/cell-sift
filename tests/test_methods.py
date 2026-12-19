@@ -193,11 +193,29 @@ def test_forster_radius_is_larger_when_emission_overlaps_excitation():
 def test_network_blends_have_shares_that_match_their_protein_count():
     pool = [np.tile(r, (5, 1)) for r in references()]
     totals = [np.full(5, k + 1.0) for k in range(18)]
-    x, share, count, bright = network.blends(np.random.default_rng(0), pool, totals, 200)
+    x, share, count, bright = network.blends(np.random.default_rng(0), pool, totals, references(), 200)
     assert ((share > 0).sum(axis=1) == count).all()
     assert share.sum(axis=1) == pytest.approx(1)
     assert x == pytest.approx(share @ references())
     assert bright == pytest.approx(share @ np.arange(1.0, 19))
+
+
+def test_network_blends_keep_the_scatter_of_single_cells():
+    refs = np.full((18, 48), 1 / 48)
+    noise = np.random.default_rng(1).normal(0, 1e-3, (18, 2000, 48))
+    noise -= noise.mean(axis=2, keepdims=True)  # every cell still sums to 1
+    pool = list(refs[:, None] + noise)
+    x, _, count, _ = network.blends(np.random.default_rng(0), pool, [np.ones(2000)] * 18, refs, 3000)
+    for n in (1, 2, 3):
+        assert (x[count == n] - 1 / 48).std() == pytest.approx(1e-3, rel=0.05)
+
+
+def test_split_is_disjoint_covers_every_cell_and_matches_the_cells():
+    singles = [np.random.default_rng(k).dirichlet(np.ones(48) + 20 * np.eye(48)[k], 40) for k in range(18)]
+    _, split, cal, test, *_ = stress.prepare(0, singles)
+    for s, (a, b), c, t in zip(singles, split, cal, test):
+        assert sorted([*a, *b]) == list(range(len(s)))
+        assert np.array_equal(s[a], c) and np.array_equal(s[b], t)
 
 
 @pytest.mark.parametrize("variant", network.VARIANTS)

@@ -47,8 +47,11 @@ def features(x, bright=None):
     return h.astype(np.float32)
 
 
-def blends(rng, pool, totals, n):
-    """Training cells: one, two or three real single-protein cells, their shares and brightness."""
+def blends(rng, pool, totals, refs, n):
+    """Training cells: one, two or three real single-protein cells, their shares and brightness.
+
+    Averaging cells would shrink their scatter about the references, so it is scaled back up, as for test cells.
+    """
     count = rng.choice([1, 2, 3], n, p=[0.25, 0.5, 0.25])
     members = np.argsort(rng.random((n, 18)), axis=1)[:, :3]
     w = rng.dirichlet([2, 2, 2], n)
@@ -60,10 +63,11 @@ def blends(rng, pool, totals, n):
         for protein in range(18):
             hit = (j < count) & (members[:, j] == protein)
             pick = rng.integers(len(pool[protein]), size=hit.sum())
-            x[hit] += w[hit, j, None] * pool[protein][pick]
+            x[hit] += w[hit, j, None] * (pool[protein][pick] - refs[protein])
             bright[hit] += w[hit, j] * totals[protein][pick]
             share[hit, protein] = w[hit, j]
-    return x, share, count, bright
+    x = np.clip(share @ refs + x / np.sqrt((w**2).sum(axis=1))[:, None], 0, None)
+    return x / x.sum(axis=1, keepdims=True), share, count, bright
 
 
 def softmax(z):
@@ -98,7 +102,7 @@ def train(rng, variant, pool, totals, refs, scale, steps=STEPS):
         params.append(np.zeros((18, 48), np.float32))  # correction to each reference
     m, v = [0 * p for p in params], [0 * p for p in params]
     for t in range(1, steps + 1):
-        x, share, count, bright = blends(rng, pool, totals, BATCH)
+        x, share, count, bright = blends(rng, pool, totals, refs, BATCH)
         acts, z = layers(params, features(x, scale(bright) if variant == "brightness" else None))
         grads = [None] * len(params)
         if variant == "unmixing":
@@ -214,11 +218,8 @@ def test_blends(rng, pool, totals, refs, n=200):
 def prepare(seed):
     """Same split as `stress`; the calibration half is split again into training and threshold cells."""
     singles, totals = load_singles(), load_totals()
-    rng, cal, test, refs, cal_singles, cal_pairs = stress.prepare(seed, singles)
-    order = np.random.default_rng(seed)  # replays the split made inside stress.prepare
-    perms = [order.permutation(len(s)) for s in singles]
-    halves = [np.array_split(t[p], 2) for t, p in zip(totals, perms)]
-    cal_totals, test_totals = [h[0] for h in halves], [h[1] for h in halves]
+    rng, split, cal, test, refs, cal_singles, cal_pairs = stress.prepare(seed, singles)
+    cal_totals, test_totals = ([t[part[i]] for t, part in zip(totals, split)] for i in (0, 1))
     cut = [int(0.8 * len(c)) for c in cal]
     fit = ([c[:n] for c, n in zip(cal, cut)], [t[:n] for t, n in zip(cal_totals, cut)])
     held = ([c[n:] for c, n in zip(cal, cut)], [t[n:] for t, n in zip(cal_totals, cut)])
@@ -241,7 +242,7 @@ def prepare(seed):
     x, bright, truth = groups["three proteins"]
     groups["three proteins, brightness added up"] = (x, 3 * bright, truth)
     return {"rng": rng, "refs": refs, "scale": scale, "fit": fit, "one_cal": one_cal, "two_cal": two_cal,
-            "groups": groups, "cal_singles": cal_singles, "cal_pairs": cal_pairs}
+            "groups": groups, "split": split, "cal_singles": cal_singles, "cal_pairs": cal_pairs}
 
 
 def run(job):
