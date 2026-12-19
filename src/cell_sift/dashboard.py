@@ -1,6 +1,6 @@
 """Export what the static dashboard shows to site/data.json.
 
-Needs the downloaded data (./fetch_data.sh) and the results of the four analyses.
+Needs the downloaded data (./fetch_data.sh) and the committed result tables.
 Run:  uv run cell-sift site
 """
 
@@ -35,6 +35,14 @@ def jurkat_sample():
     return sample.round(3).values.tolist()
 
 
+def embedding():
+    """Plot coordinates of the network's embedding, one list per column."""
+    d = pd.read_csv(paths.RESULTS / "network/embedding.csv").fillna({"barcode": ""})
+    kinds, names = sorted(d.kind.unique()), sorted(d.barcode.unique())
+    return {"kinds": kinds, "names": names, "x": d.x.round(1).tolist(), "y": d.y.round(1).tolist(),
+            "kind": [kinds.index(k) for k in d.kind], "name": [names.index(b) for b in d.barcode]}
+
+
 def main():
     paths.SITE.mkdir(exist_ok=True)
     _, refs, _ = load()
@@ -54,6 +62,9 @@ def main():
         "levels": table("levels/summary.csv"),
         "wells": table("levels/per_well.csv"),
         "seeds": table("stress/selection_seeds.csv"),
+        "rejection": table("compare/matched.csv"),
+        "emission": {row["name"]: row["emission_max"] for row in table("transfer/proteins.csv")},
+        "embedding": embedding(),
         "cells": jurkat_sample(),
     }
     out = paths.SITE / "data.json"
