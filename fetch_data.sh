@@ -14,6 +14,15 @@ if [ "${1:-}" = stoich ]; then
     exit
 fi
 
+# Lu et al. supplement (CC BY-NC 4.0), for `cell-sift refswap`. Only on request.
+if [ "${1:-}" = supplement ]; then
+    xlsx=data/lu_supplement/si_002.xlsx
+    mkdir -p data/lu_supplement
+    [ -s "$xlsx" ] || curl -fL --retry 3 -o "$xlsx" https://ndownloader.figshare.com/files/54243391
+    echo "abecfdf4dd61b0b663c299517aafc693f107bde1d06303a4ed39b95285a6754a  $xlsx" | sha256sum -c
+    exit
+fi
+
 lu=data/lu_repo
 if [ ! -d "$lu" ]; then
     git clone https://github.com/birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing "$lu"

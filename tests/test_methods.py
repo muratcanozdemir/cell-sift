@@ -12,6 +12,7 @@ from cell_sift import (
     leftover,
     network,
     predict_pairs,
+    refswap,
     select_set,
     stoich,
     stress,
@@ -300,3 +301,21 @@ def test_matched_points_are_nan_where_a_method_never_gets_that_far():
     out = compare.matched(c)["mean"]
     assert out["three proteins", 0.80, "m"] == pytest.approx(0.2 + 0.6 * 0.02 / 0.32)
     assert np.isnan(out["three proteins", 0.90, "m"])
+
+
+def test_brightness_ranking_lets_a_small_share_of_a_dim_protein_count():
+    refs = references()
+    x = (0.62 * refs[0] + 0.08 * refs[1] + 0.30 * refs[2])[None]
+    even, dim = np.ones(18), np.where(np.arange(18) == 1, 0.1, 1.0)
+    assert compare.brightness_ranked(x, refs, even).tolist() == [compare.LIBRARY.index((0, 2))]
+    assert compare.brightness_ranked(x, refs, dim).tolist() == [compare.LIBRARY.index((0, 1))]
+
+
+def test_swapping_a_reference_changes_only_that_protein():
+    refs = references()
+    table = {(k, "a"): r for k, r in enumerate(references(1))}
+    out = refswap.variants(refs, table)
+    swapped = out["mTFP1 from a"]
+    assert np.array_equal(swapped[refswap.MTFP1], table[refswap.MTFP1, "a"][:])
+    assert np.array_equal(np.delete(swapped, refswap.MTFP1, 0), np.delete(refs, refswap.MTFP1, 0))
+    assert np.array_equal(out["all 18 from the supplement"], references(1))
