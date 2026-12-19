@@ -34,7 +34,7 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **1. Measured protein pairs separate well.** Mean recall among 61 is 0.986. All 14 pairs below 0.90 pairwise accuracy involve mTFP1+EGFP. In the 21 pairs with repeat files of the same construct, none differs more between repeats than from its nearest neighbour. Protein order is a different matter: swapping it can move a pair further than that.
 
-**2. Unmeasured pairs can be decoded, but not placed as points.** A measured pair is close to a straight blend of its two proteins, but the proportion is hard to predict. Decoding with one fixed predicted position per pair reaches at best 0.77 among 61. Letting each cell have its own proportion reaches 0.99 among 61 and 0.96 among all 153, using single-protein spectra only. Ordinary unmixing over all 18 proteins, keeping the two largest, reaches 0.93 among 153. A barcode here is better seen as a line segment than a point.
+**2. Unmeasured pairs can be decoded, but not placed as points.** A measured pair is close to a straight blend of its two proteins, but the proportion is hard to predict. Decoding with one fixed predicted position per pair reaches at best 0.77 among 61. Letting each cell have its own proportion reaches 0.99 among 61 and 0.96 among all 153, using single-protein spectra only. Ordinary unmixing over all 18 proteins, keeping the two largest, reaches 0.93 among 153. Lu's own pipeline reads the 61 measured barcodes at 0.90, against 0.96 for the two-protein fit on the same cells, but nearly all of that gap is the mTFP1 barcodes (0.965 against 0.968 without them). A barcode here is better seen as a line segment than a point.
 
 **3. Intensity-level codes suffer from shared uptake.** With two dyes, 48-way recall is 0.69, and 32 of the 33 poorly separated pairs differ by both dyes moving together. Adding a third channel as an uptake reference gives 0.93. That the channel reads the constant third dye is our inference.
 
@@ -51,6 +51,8 @@ Methods, full tables and limits are in [methods.md](methods.md).
 **9. A small network rejects better than the fit-based rule.** Trained only on blends of single-protein cells, at its strict setting it keeps 86% of real pair cells (against 81%) while rejecting 92% of simulated three-protein cells (against 87%). Adding brightness, an unmixing design or a separate protein count did not clearly improve it. The three-protein cells are simulated.
 
 **10. On other markers, the network also rejects real cells with too many.** On StoichRNA (four markers, 13 channels), at the lenient setting, a network trained on blends of single-colour cells rejected 86% to 90% of cells gated as carrying three markers and kept nearly all cells gated as carrying two. The fit-based rule rejected only 33% to 35%. The labels come from gating the same measurement, and these are not Lu's proteins.
+
+**11. The network's rejection lead holds at matched cost.** When each method reads 90% of real pair cells correctly, the network rejects 90% of simulated three-protein cells, the fit-based rule 66%, and the best of our reject extensions of Lu's pipeline 43%.
 
 ## Limits
 

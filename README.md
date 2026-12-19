@@ -28,7 +28,7 @@ Needs `git`, `curl` and [uv](https://docs.astral.sh/uv/). The data download is a
 ./fetch_data.sh          # add `./fetch_data.sh stoich` (1.1 GB) for `cell-sift stoich`
 uv sync
 uv run pytest
-uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer, network, stoich (some take several minutes)
+uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer, network, stoich, compare (some take several minutes)
 uv run cell-sift site   # rebuild site/data.json
 python3 -m http.server -d site
 ```

@@ -13,6 +13,7 @@ ANALYSES = {
     "transfer": "transfer",
     "network": "network",
     "stoich": "stoich",
+    "compare": "compare",
 }
 
 
