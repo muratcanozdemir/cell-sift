@@ -4,74 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cell-sift: flow cytometry barcodes as vectors</title>
+<meta name="description" content="Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.">
+<link rel="icon" href="https://muratcanozdemir.github.io/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://muratcanozdemir.github.io/theme/v1/tokens.css">
+<link rel="stylesheet" href="https://muratcanozdemir.github.io/theme/v1/bar.css">
 <link rel="stylesheet" href="style.css">
+<script src="https://muratcanozdemir.github.io/theme/v1/bar.js" defer></script>
 </head>
 <body>
-<main>
-<header>
-  <h1>cell-sift</h1>
-  <p>Can flow cytometry barcodes be treated as vectors, compared, and searched for gaps?
-  An exploratory look at two public datasets. Not peer reviewed.</p>
-  <p><a href="https://github.com/muratcanozdemir/cell-sift">Code</a> ·
-     <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/report.md">Report</a> ·
-     <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md">Methods and limits</a></p>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">cell-sift</p>
+    <h1>Can colour barcodes on cells be told apart?</h1>
+    <p class="lead">Cells can be labelled with pairs of fluorescent proteins, then pooled and sorted out again by colour.
+    This is an exploratory look at how well that decoding works, on two public datasets. Not peer reviewed.</p>
+    <p class="actions">
+      <a class="btn primary" href="#apart">See the results</a>
+      <a class="btn" href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/report.md">Report</a>
+      <a class="btn" href="https://github.com/muratcanozdemir/cell-sift">Code</a>
+    </p>
+    <figure>
+      <div id="idea"></div>
+      <figcaption>A barcode's spectrum is close to a blend of its two proteins' spectra.</figcaption>
+    </figure>
+  </div>
 </header>
 
+<nav class="jump" aria-label="On this page">
+  <a href="#apart">Tell apart</a><a href="#predict">Predict</a><a href="#reject">Reject</a>
+  <a href="#explore">Explore</a><a href="#dyes">Side study: dyes</a>
+</nav>
+
+<main class="wrap">
 <div class="tiles" id="tiles"></div>
 
-<section>
+<section id="apart">
+  <h2>Can measured barcodes be told apart?</h2>
+  <p class="answer">Nearly always. The hard cases all involve one barcode, mTFP1+EGFP.</p>
+  <p>Each square compares two barcodes. Darker means harder to tell apart. Click one to explore it.</p>
+  <div class="controls" id="gridButtons"></div>
+  <div class="scale"><span>always told apart</span><i></i><span>wrong 15% of the time or more</span></div>
+  <div class="scroll" id="confusionBox"><canvas id="confusion"></canvas></div>
+  <details><summary>Table: the 20 hardest pairs</summary><div class="scroll"><table id="hardest"></table></div></details>
+  <details class="how"><summary>How this was measured</summary><p>A classifier is trained on part of each barcode's cells and tested on the rest, among 61 measured barcodes. Every sample was measured separately, so this is probably optimistic.
+  <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md">Full methods</a></p></details>
+</section>
+
+<section id="predict">
+  <h2>Can unmeasured barcodes be predicted?</h2>
+  <p class="answer">Mostly yes, if each cell may have its own mix of the two proteins.</p>
+  <p>Share of cells decoded correctly using only single-protein spectra.</p>
+  <div class="controls" id="candButtons"></div>
+  <div id="bars" class="chart"></div>
+  <details class="how"><summary>How this was measured</summary><p>Each method predicts what a pair should look like from its two proteins, then matches real cells to the closest prediction.
+  <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md">Full methods</a></p></details>
+</section>
+
+<section id="reject">
+  <h2>Can cells that are not pairs be turned away?</h2>
+  <p class="answer">Yes, at a price, and a small neural network does it best.</p>
+  <p>A cell with three proteins should not get a barcode. Turning more of them away also loses more real pair cells,
+  so the methods are compared at the same loss.</p>
+  <p class="label">Real pair cells still read correctly:</p>
+  <div class="controls" id="rejectButtons"></div>
+  <div id="rejectBars" class="chart"></div>
+  <h3>What the network sees</h3>
+  <p>Each dot is a cell the network was not trained on, placed near cells it treats alike. Real pair cells form
+  separate islands. Many three-protein cells fall in loose clouds between them; some sit inside.</p>
+  <div class="controls" id="mapButtons"></div>
+  <div class="legend" id="mapKey"></div>
+  <canvas id="map"></canvas>
+  <details class="how"><summary>How this was measured</summary><p>The three-protein cells are simulated by blending real single-protein cells. The map is a t-SNE projection: distances between islands carry no meaning. On real cells from another dataset (StoichRNA, four markers), at the lenient setting the network turned away 86–90% of cells with three markers, and curve fitting 33–35%.
+  <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md#neural-decoders-with-a-reject-option">Full methods</a></p></details>
+</section>
+
+<section id="explore">
   <h2>Mix two proteins</h2>
-  <p>A two-protein barcode behaves like a blend of its two proteins, in a proportion that is hard to know in advance.
-  Choose a pair and move the slider.</p>
+  <p class="answer">Choose a pair and move the slider.</p>
   <div class="controls">
-    <label>Protein A <select id="pa"></select></label>
-    <label>Protein B <select id="pb"></select></label>
+    <label>Protein A <i class="dot" id="da"></i><select id="pa"></select></label>
+    <label>Protein B <i class="dot" id="db"></i><select id="pb"></select></label>
     <label>Share of A <input id="share" type="range" min="0" max="100" value="50"> <output id="shareOut"></output></label>
     <button id="fit" type="button">Use measured share</button>
   </div>
   <div class="legend"><span class="key s1">Predicted blend</span><span class="key s2" id="measuredKey">Measured</span></div>
   <div id="spectrum" class="chart"></div>
   <p id="pairNote" class="note"></p>
-  <h3>Closest other pairs to this blend</h3>
-  <table id="nearest"></table>
-</section>
+  <details><summary>Closest other pairs to this blend</summary><div class="scroll"><table id="nearest"></table></div></details>
 
-<section>
-  <h2>Which measured barcodes get confused?</h2>
-  <p>Each square is one pair of the 61 measured barcodes. Darker means harder to tell apart.
-  Click a square to load its first barcode above.</p>
-  <div class="scale"><span>always told apart</span><i></i><span>wrong 15% of the time or more</span></div>
-  <div class="scroll"><canvas id="confusion"></canvas></div>
-  <details><summary>Table: the 20 hardest pairs</summary><table id="hardest"></table></details>
-</section>
-
-<section>
-  <h2>All 153 possible barcodes</h2>
-  <p>Simulated share of cells read correctly when every possible pair is a candidate. Darker means worse.
-  Pick an accuracy target to outline the pairs kept in the selected set. Click a square to load it above.</p>
+  <h2 class="second">All 153 possible barcodes</h2>
+  <p class="answer">Most should work, but the simulation can be badly wrong for a single pair.</p>
+  <p>Simulated share of cells read correctly. Darker means worse. Pick an accuracy target to outline the pairs
+  in the selected set, or click a square to load it above.</p>
   <div class="controls" id="setButtons"></div>
   <div class="scale"><span>100% correct</span><i></i><span>80% or less</span></div>
   <div class="scroll"><div id="matrix"></div></div>
   <p class="note" id="setNote"></p>
-  <details><summary>Table: the 20 lowest-scoring pairs</summary><table id="lowest"></table></details>
+  <details><summary>Table: the 20 lowest-scoring pairs</summary><div class="scroll"><table id="lowest"></table></div></details>
+  <details class="how"><summary>How this was measured</summary><p>Cells of every possible pair are simulated from single-protein cells, and a set is grown so that each member stays above the target.
+  <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md">Full methods</a></p></details>
 </section>
 
-<section>
-  <h2>Can unmeasured barcodes be predicted?</h2>
-  <p>Share of cells decoded correctly using only single-protein spectra.</p>
-  <div class="controls" id="candButtons"></div>
-  <div id="bars" class="chart"></div>
-</section>
-
-<section>
+<section id="dyes">
+  <p class="eyebrow">Side study, different data</p>
   <h2>Dye intensity codes</h2>
-  <p>48 wells, coded by 8 levels of one dye and 6 of another. Cells that take up more dye drift towards
-  the next level in both.</p>
+  <p class="answer">A third, constant dye helps a lot.</p>
+  <p>48 wells are coded by 8 levels of one dye and 6 of another. A cell that takes up more dye drifts towards the
+  next level in both; the third dye shows how much it took up.</p>
   <div class="controls" id="featureButtons"></div>
   <div class="split">
     <div>
       <h3>Cells decoded to the right well</h3>
-      <div id="wells"></div>
+      <div class="scroll" id="wells"></div>
     </div>
     <div>
       <h3>Sampled cells</h3>
@@ -80,17 +124,22 @@
       <div id="scatter" class="chart"></div>
     </div>
   </div>
+  <details class="how"><summary>How this was measured</summary><p>That the third channel reads the constant dye is our inference from the data.
+  <a href="https://github.com/muratcanozdemir/cell-sift/blob/main/docs/methods.md">Full methods</a></p></details>
 </section>
+</main>
 
 <footer>
-  <p><strong>Read with care.</strong> Every sample was measured separately, not pooled, so results are probably optimistic.
-  References and test data come from the same study and instrument. Nothing here shows that results carry over to another lab.</p>
-  <p>Data: <a href="https://doi.org/10.1021/acssynbio.4c00807">Lu et al. 2025</a>
-  (<a href="https://github.com/birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing">repository</a>, GPL-3.0) and
-  <a href="https://doi.org/10.1002/cyto.a.24363">Reisman et al. 2021</a>
-  (<a href="https://github.com/bjreisman/DebarcodeR">DebarcodeR</a>, MIT). Code: MIT.</p>
+  <div class="wrap">
+    <p><strong>Read with care.</strong> Every sample was measured separately, not pooled, so results are probably optimistic.
+    References and test data come from the same study and instrument. Nothing here shows that results carry over to another lab.</p>
+    <p>Data: <a href="https://doi.org/10.1021/acssynbio.4c00807">Lu et al. 2025</a>
+    (<a href="https://github.com/birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing">repository</a>, GPL-3.0) and
+    <a href="https://doi.org/10.1002/cyto.a.24363">Reisman et al. 2021</a>
+    (<a href="https://github.com/bjreisman/DebarcodeR">DebarcodeR</a>, MIT). Code: MIT.</p>
+    <p class="back"><a href="https://muratcanozdemir.github.io/">← More projects by Murat Can Ozdemir</a></p>
+  </div>
 </footer>
-</main>
 <div id="tip" hidden></div>
 <script src="app.js"></script>
 </body>

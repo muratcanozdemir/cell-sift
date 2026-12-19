@@ -313,6 +313,11 @@ def plot(hidden, kind, truth, path):
     fig.suptitle("t-SNE of the network's 32-number embedding (seed 0, cells not used in training)")
     fig.tight_layout()
     fig.savefig(path, dpi=130)
+    names = [""] * len(kind)
+    for i in np.flatnonzero(real):
+        names[i] = "+".join(axes.FPS[p] for p in LIBRARY[truth[i]])
+    pd.DataFrame({"x": xy[:, 0].round(2), "y": xy[:, 1].round(2), "kind": kind, "barcode": names}).to_csv(
+        path.with_suffix(".csv"), index=False)
 
 
 def main():
