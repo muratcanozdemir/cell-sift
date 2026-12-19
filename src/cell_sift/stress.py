@@ -102,22 +102,25 @@ def make_triples(pool, refs, n, rng, alpha=2, totals=None):
 
 
 def prepare(seed, singles):
-    """Split the single-protein cells, take references from one half and fit its calibration cells."""
+    """Split the single-protein cells, take references from one half and fit its calibration cells.
+
+    `split` holds each protein's (calibration, test) cell indices, for anything else measured on the same cells.
+    """
     rng = np.random.default_rng(seed)
-    halves = [np.array_split(rng.permutation(s), 2) for s in singles]
-    cal, test = [h[0] for h in halves], [h[1] for h in halves]
+    split = [np.array_split(rng.permutation(len(s)), 2) for s in singles]
+    cal, test = ([s[part[i]] for s, part in zip(singles, split)] for i in (0, 1))
     refs = np.array([np.median(s, axis=0) for s in cal])
     refs /= refs.sum(axis=1, keepdims=True)
 
     blends = simulate(cal, refs, [np.linspace(0.1, 0.9, 1000)], rng)
     cal_pairs = fits(np.vstack([b[:200] for b in blends]), refs)
     cal_singles = fits(np.vstack([s[:1000] for s in cal]), refs)
-    return rng, cal, test, refs, cal_singles, cal_pairs
+    return rng, split, cal, test, refs, cal_singles, cal_pairs
 
 
 def run_seed(seed, singles):
     """Calibrate on one half of the single-protein cells, test on the other half and on barcode cells."""
-    rng, cal, test, refs, cal_singles, cal_pairs = prepare(seed, singles)
+    rng, _, cal, test, refs, cal_singles, cal_pairs = prepare(seed, singles)
 
     held_out = simulate(test, refs, [np.linspace(0.1, 0.9, 1000)], rng)
     cells, _, _ = load(seed=seed)

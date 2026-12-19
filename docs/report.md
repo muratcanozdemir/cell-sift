@@ -48,11 +48,11 @@ Methods, full tables and limits are in [methods.md](methods.md).
 
 **8. Energy transfer does not explain the shifts in general.** Shift size does not track the Förster radius of the two proteins, and most shifts point away from where transfer would put them. mTagBFP2+mKate2 is the exception and matches closely, but it is one construct in one file. The proteins are expressed as separate chains, so transfer was not expected to be common.
 
-**9. A small network rejects better than the fit-based rule.** Trained only on blends of single-protein cells, at its strict setting it keeps 86% of real pair cells (against 81%) while rejecting 92% of simulated three-protein cells (against 87%). Adding brightness, an unmixing design or a separate protein count did not clearly improve it. The three-protein cells are simulated.
+**9. A small network rejects better than the fit-based rule.** Trained only on blends of single-protein cells, at its strict setting it keeps 85% of real pair cells (against 81%) while rejecting 93% of simulated three-protein cells (against 87%). Adding brightness, an unmixing design or a separate protein count did not clearly improve it. The three-protein cells are simulated.
 
 **10. On other markers, the network also rejects real cells with too many.** On StoichRNA (four markers, 13 channels), at the lenient setting, a network trained on blends of single-colour cells rejected 86% to 90% of cells gated as carrying three markers and kept nearly all cells gated as carrying two. The fit-based rule rejected only 33% to 35%. The labels come from gating the same measurement, and these are not Lu's proteins.
 
-**11. The network's rejection lead holds at matched cost.** When each method reads 90% of real pair cells correctly, the network rejects 90% of simulated three-protein cells, the fit-based rule 66%, and the best of our reject extensions of Lu's pipeline 43%.
+**11. The network's rejection lead holds at matched cost.** When each method reads 90% of real pair cells correctly, the network rejects 91% of simulated three-protein cells, the fit-based rule 66%, and the best of our reject extensions of Lu's pipeline 43%.
 
 ## Limits
 
