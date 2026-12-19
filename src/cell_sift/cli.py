@@ -14,6 +14,7 @@ ANALYSES = {
     "network": "network",
     "stoich": "stoich",
     "compare": "compare",
+    "refswap": "refswap",
 }
 
 

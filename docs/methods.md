@@ -74,7 +74,7 @@ Reference spectra come only from the 18 single-protein files. "Of 153" means eve
 - The baseline is non-negative least squares on each cell. Limiting the fit to two proteins does better.
 - Autofluorescence is the median of `00.unstained.csv`, subtracted after the brightness cutoff from references and barcode cells. mTagBFP2+mKate2 rises only from 0.16 to 0.20.
 - Weighting channels by the scatter of single-protein cells was tried as a fix for that pair and made it worse (0.02 or lower; mean recall 0.96). This trial is not part of the code.
-- The main failure is mTagBFP2+mKate2 (0.16): its signal is about 92% mKate2, and 79% of its cells are read as mBeRFP+mKate2. Lu also reports reduced performance for it.
+- The main failure is mTagBFP2+mKate2 (0.16): its signal is about 92% mKate2, and 79% of its cells are read as mBeRFP+mKate2. Lu also reports reduced performance for it, but their pipeline still reads it at 0.89 ([below](#against-lus-own-pipeline)).
 - Lu's decoder thresholds each protein. For a comparison on the same cells, see [below](#against-lus-own-pipeline).
 - The decoder is told every cell carries two different proteins. It was not tested on cells with one, or three or more.
 - References and barcodes come from the same study and instrument. Except for the one row above, no autofluorescence subtraction.
@@ -207,7 +207,19 @@ Share of cells handled correctly (for three proteins, rejected):
 - Three-protein cells are all simulated, much as in training. "Uneven shares" draws the proportions differently and every method does worse on it. Real three-protein cells are needed.
 - An earlier trial, not part of the code and run before the scatter was scaled back up, added the free-mix decoder's misfit and third-protein rules on top of the base network: at the lenient setting three-protein rejection rose from 0.82 to 0.91, but real pairs fell from 0.94 to 0.82. Random channel shifts in training made three-protein rejection worse.
 
-Outputs in `../results/network/`: `rejection.csv`, `embedding.png`.
+**Per barcode** (`per_barcode.csv`, real pair cells, means over 5 seeds):
+
+| Setting | Method | Mean correct | Barcodes below 0.5 | mTagBFP2+mKate2 |
+|---|---|---|---|---|
+| lenient | free mix | 0.81 | 9 | 0.004 |
+| lenient | base network | 0.93 | 1 | 0.001 |
+| strict | free mix | 0.75 | 16 | 0.001 |
+| strict | base network | 0.85 | 5 | 0.001 |
+
+- The network's higher average does not rescue mTagBFP2+mKate2: it rejects 97% of its cells at the lenient setting.
+- At the strict setting it also reads only 0.17 of mClover3+mPapaya.
+
+Outputs in `../results/network/`: `rejection.csv`, `per_barcode.csv`, `embedding.png`.
 
 ## Real cells with several markers (StoichRNA)
 
@@ -242,6 +254,29 @@ Limits:
 
 Outputs in `../results/stoich/`: `rejection.csv`, `gating.csv`.
 
+## Is the mTFP1 reference stale?
+
+    ./fetch_data.sh supplement
+    uv run cell-sift refswap
+
+Table S12 of [Lu's supplement](https://api.figshare.com/v2/articles/28937896) (CC BY-NC 4.0) gives each single protein's spectrum on up to three dates, on HEK293T. Each was swapped in for ours. Lenient setting, means over 3 seeds, averaged over barcodes:
+
+| References | mTFP1 barcodes: recall | shift size | rejected | Others: recall | shift size | rejected |
+|---|---|---|---|---|---|---|
+| ours | 0.937 | 0.0175 | 0.37 | 0.967 | 0.0117 | 0.08 |
+| mTFP1 from 071723 | 0.946 | 0.0158 | 0.36 | 0.967 | 0.0117 | 0.08 |
+| mTFP1 from 071023 | 0.944 | 0.0163 | 0.39 | 0.967 | 0.0117 | 0.08 |
+| mTFP1 from 062623 | 0.944 | 0.0163 | 0.40 | 0.967 | 0.0117 | 0.08 |
+| all 18 from the supplement | 0.970 | 0.0136 | 0.31 | 0.968 | 0.0102 | 0.13 |
+
+- **Another date's mTFP1 reference changes little.** The shift shrinks by under 10%, and rejection does not clearly fall.
+- Replacing all 18 helps the mTFP1 barcodes somewhat, but rejects more of the other barcodes.
+- The supplement's spectra were processed by the instrument software, not as ours are, so differences mix date and processing.
+- This does not rule out that mTFP1 as expressed in a pair differs from mTFP1 alone.
+- The 14 poorly separated pairs compare measured barcodes with each other, so a reference cannot change them.
+
+Outputs in `../results/refswap/`: `per_barcode.csv`, `summary.csv`.
+
 ## Against Lu's own pipeline
 
     uv run cell-sift compare
@@ -253,11 +288,17 @@ Lu's classification, re-implemented from steps 1, 2, 4, 6 and 11 of their code: 
 | Decoder | Mean recall | Barcodes below 0.90 | Mean recall, 48 without mTFP1 |
 |---|---|---|---|
 | Lu's pipeline | 0.901 | 11 | 0.965 |
+| Lu's pipeline, no thresholds | 0.910 | 10 | 0.966 |
 | unmix all 18, take two largest | 0.927 | 10 | 0.949 |
+| unmix all 18, rank by share / brightness | 0.918 | 11 | 0.964 |
 | two-protein fit (free mix) | 0.962 | 5 | 0.968 |
+| network, no reject option (mean of 5 seeds) | 0.968 | 3 | 0.967 |
 
 - **The lead over Lu is almost all mTFP1.** Lu reports trouble with it and also analyses the library without it. Here its barcodes are only left out of the average; thresholds and unmixing were not redone without it.
 - **Each has a barcode the other loses.** mClover3+mPapaya: 0.05 for Lu, 0.97 for free mix. mTagBFP2+mKate2: 0.89 for Lu, 0.16 for free mix. So the latter is not unrecoverable, as the earlier results here suggested.
+- **What rescues mTagBFP2+mKate2 is brightness, not thresholds.** Lu reads it at 0.894, and at 0.898 with every threshold set to 1. Their references keep their intensity, so a protein's abundance is relative to how bright it is. Dividing each share from our unit spectra by the brightness of Lu's reference gives 0.877, against 0.009 without.
+- **That rule is not a free gain.** It lowers the mean from 0.962 (two-protein fit) to 0.918. Brightness taken from the singlet files does not rescue the barcode (tried once, not part of the code), because the two sets of files rank the proteins' brightness differently. So thresholds or brightness were not added to the two-protein fit.
+- The network is trained on half of the single-protein cells and reads mTagBFP2+mKate2 at 0.170. Against the two-protein fit it is better by over 0.05 on five barcodes, four of them with mTFP1, and worse on mClover3+mPapaya (by 0.21).
 - Each method keeps its own preprocessing: Lu's unstained reference against no background subtraction in the others.
 
 **With rejection,** share of simulated three-protein cells rejected when a given share of real pair cells is read correctly. All methods learn from the same calibration halves; means over 5 seeds:

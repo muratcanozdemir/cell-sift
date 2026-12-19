@@ -93,8 +93,16 @@ def lu_published():
     return refs, np.round(np.mean(splits, axis=0), 3)
 
 
-def replication():
-    """Recall of every measured barcode, without rejection: Lu's rule and two others on the same cells."""
+def brightness_ranked(x, spectra, brightness):
+    """Unmix unit spectra, then rank proteins by share relative to how bright their reference is."""
+    return top_pair(unmix(x, spectra) / brightness)
+
+
+def replication(networks):
+    """Recall of every measured barcode, without rejection: Lu's rule and others on the same cells.
+
+    `networks` holds (parameters, references) of each seed's base network; its recall is their mean.
+    """
     refs, thresholds = lu_published()
     # References of the other decoders: median spectrum of each protein's single cells, as in `predict`
     spectra = [axes.load_spectra(f) for f in sorted(glob.glob(str(axes.DATA / "pR_fp_singlets/*.csv")))]
@@ -113,11 +121,15 @@ def replication():
         x, truth = axes.load_spectra(path), LIBRARY.index(pair)
         called = {
             "Lu pipeline": top_pair(lu_scores(raw, refs, thresholds)),
+            "Lu pipeline, no thresholds": top_pair(lu_scores(raw, refs, np.ones(18))),
             "unmix all 18, take two largest": top_pair(unmix(x, plain)),
+            "unmix all 18, rank by share / brightness": brightness_ranked(x, plain, refs[1:].sum(axis=1)),
             "two-protein fit (free mix)": free_mix_predict(x, plain, LIBRARY),
         }
+        # The base network never uses brightness, so none is passed
+        net = np.mean([np.mean(network.scores(p, "base", x, None, r, None)["pair"] == truth) for p, r in networks])
         rows.append({"barcode": "+".join(axes.FPS[i] for i in pair), "sample": sample, "cells": len(raw),
-                     **{name: np.mean(label == truth) for name, label in called.items()}})
+                     **{name: np.mean(label == truth) for name, label in called.items()}, "network": net})
     # Lu's order of averaging: repeats of one sample first, then samples of one barcode
     per_file = pd.DataFrame(rows)
     per_sample = per_file.groupby(["barcode", "sample"]).mean()
@@ -204,7 +216,7 @@ def run(seed):
                 curves[f"Lu, {form}{suffix}"] = score_curve(
                     {g: value(r, 2) for g, r in ranked.items()}, {g: value(r, 3) for g, r in ranked.items()},
                     pair, one, limit, value(cal_ranked[1], 3), truth)
-    return [{"seed": seed, "method": m, **row} for m, rows in curves.items() for row in rows]
+    return [{"seed": seed, "method": m, **row} for m, rows in curves.items() for row in rows], (params, refs)
 
 
 def matched(curves):
@@ -241,14 +253,15 @@ def plot(mean, path):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    with get_context("fork").Pool(2) as pool:  # two cores, so the machine stays usable
+        parts, networks = zip(*pool.map(run, range(SEEDS), chunksize=1))
     with threadpool_limits(1):
-        per_barcode = replication()
+        per_barcode = replication(networks)
     per_barcode.to_csv(OUT / "replication.csv")
     print(f"{len(per_barcode)} barcodes, no rejection")
     print(per_barcode.drop(columns="cells").agg(["mean", "median", "min"]).T.round(3).to_string())
 
-    with get_context("fork").Pool(2) as pool:  # two cores, so the machine stays usable
-        curves = pd.DataFrame([row for part in pool.map(run, range(SEEDS), chunksize=1) for row in part])
+    curves = pd.DataFrame([row for part in parts for row in part])
     mean = curves.groupby(["method", "lost"], sort=False)[["pair_correct", *TRIPLE_GROUPS]].mean().reset_index()
     mean.to_csv(OUT / "curves.csv", index=False)
     table = matched(curves)

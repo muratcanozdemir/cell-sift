@@ -256,7 +256,8 @@ def run(job):
         test = {name: scores(params, variant, x, bright, refs, scale) for name, (x, bright, _) in groups.items()}
         current = {name: stress.fits(x, refs) for name, (x, _, _) in groups.items()} if variant == "base" else None
 
-        rows = []
+        rows, barcodes = [], []
+        real = groups["pair, real"][2]
         for level_name, level in stress.LEVELS.items():
             limits = calibrate(one, two, level, variant)
             labels = {variant: {name: classify(s, limits) for name, s in test.items()}}
@@ -267,10 +268,16 @@ def run(job):
                 for name, label in by_group.items():
                     rows.append({"seed": seed, "setting": level_name, "method": method, "cells": name,
                                  "correct": np.mean(label == groups[name][2]), "rejected": np.mean(label == REJECT)})
+                if current:
+                    label = by_group["pair, real"]
+                    barcodes += [{"seed": seed, "setting": level_name, "method": method,
+                                  "barcode": "+".join(axes.FPS[i] for i in LIBRARY[k]),
+                                  "correct": np.mean(label[real == k] == k),
+                                  "rejected": np.mean(label[real == k] == REJECT)} for k in np.unique(real)]
         embedding = None
         if seed == 0 and variant == "base":
             embedding = embed(d["rng"], params, groups)
-    return rows, embedding
+    return rows, barcodes, embedding
 
 
 def embed(rng, params, groups):
@@ -326,12 +333,15 @@ def main():
     jobs = [(seed, variant) for seed in range(SEEDS) for variant in VARIANTS]
     with get_context("fork").Pool(2) as pool:  # two cores, so the machine stays usable
         results = pool.map(run, jobs, chunksize=1)
-    rows = pd.DataFrame([r for part, _ in results for r in part])
+    rows = pd.DataFrame([r for part, _, _ in results for r in part])
     table = rows.groupby(["setting", "method", "cells"], sort=False)[["correct", "rejected"]].agg(
         ["mean", "min", "max"])
     table.columns = [c if stat == "mean" else f"{c}_{stat}" for c, stat in table.columns]
     table.to_csv(OUT / "rejection.csv")
-    plot(*next(e for _, e in results if e is not None), OUT / "embedding.png")
+    barcodes = pd.DataFrame([r for _, part, _ in results for r in part])
+    barcodes.groupby(["setting", "method", "barcode"], sort=False)[["correct", "rejected"]].mean().to_csv(
+        OUT / "per_barcode.csv")
+    plot(*next(e for _, _, e in results if e is not None), OUT / "embedding.png")
     print(table.correct.unstack().round(3).T.to_string())
 
 

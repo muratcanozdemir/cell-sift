@@ -30,4 +30,4 @@ The Lu spectral repository has no new commits since the copy used here. FlowRepo
 
 **StoichRNA, Figure 6:** tested with `cell-sift stoich`; see [methods.md](methods.md#real-cells-with-several-markers-stoichrna).
 
-**Lu supplement** ([spreadsheet](https://api.figshare.com/v2/articles/28937896)): Table S11 has the Cytek gains for HEK293T and MDA-MB-231; Table S12 the single-protein spectra on both. Between dates on one cell line spectra barely move (median cosine distance 0.00004); between cell lines, which also differ in gains, more (median 0.0006; mBeRFP 0.010, mTFP1 0.008).
+**Lu supplement** ([spreadsheet](https://api.figshare.com/v2/articles/28937896), tested with `cell-sift refswap`): Table S11 has the Cytek gains for HEK293T and MDA-MB-231; Table S12 the single-protein spectra on both. Between dates on one cell line spectra barely move (median cosine distance 0.00004); between cell lines, which also differ in gains, more (median 0.0006; mBeRFP 0.010, mTFP1 0.008).
