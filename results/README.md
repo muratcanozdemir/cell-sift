@@ -29,5 +29,9 @@ These are the outputs of the analyses, as plain tables. The [dashboard](https://
 | `transfer/proteins.csv` | protein | the FPbase values used |
 | `network/rejection.csv` | setting, method and kind of cell | share handled correctly and rejected over 5 seeds |
 | `network/embedding.png` | | t-SNE of the network's embedding |
+| `compare/replication.csv` | measured barcode | recall under Lu's pipeline and two other decoders, without rejection |
+| `compare/curves.csv` | method and rejection setting | pair cells correct against triples rejected, mean of 5 seeds |
+| `compare/matched.csv` | method, share of pairs correct and kind of triple | share of triples rejected |
+| `compare/curves.png` | | picture of `curves.csv` |
 | `stoich/rejection.csv` | run, setting, method and kind of cell | StoichRNA: share handled correctly and rejected over 3 seeds |
 | `stoich/gating.csv` | run and number of markers | sample cells gated as carrying that many |

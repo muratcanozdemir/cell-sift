@@ -75,7 +75,7 @@ Reference spectra come only from the 18 single-protein files. "Of 153" means eve
 - Autofluorescence is the median of `00.unstained.csv`, subtracted after the brightness cutoff from references and barcode cells. mTagBFP2+mKate2 rises only from 0.16 to 0.20.
 - Weighting channels by the scatter of single-protein cells was tried as a fix for that pair and made it worse (0.02 or lower; mean recall 0.96). This trial is not part of the code.
 - The main failure is mTagBFP2+mKate2 (0.16): its signal is about 92% mKate2, and 79% of its cells are read as mBeRFP+mKate2. Lu also reports reduced performance for it.
-- Not a like-for-like comparison with Lu's decoder, which thresholds each protein. For example, mClover3+mPapaya failed there and reaches 0.97 here.
+- Lu's decoder thresholds each protein. For a comparison on the same cells, see [below](#against-lus-own-pipeline).
 - The decoder is told every cell carries two different proteins. It was not tested on cells with one, or three or more.
 - References and barcodes come from the same study and instrument. Except for the one row above, no autofluorescence subtraction.
 
@@ -241,3 +241,35 @@ Limits:
 - One instrument, and two runs two days apart. Single-colour references come from the same run as the test cells.
 
 Outputs in `../results/stoich/`: `rejection.csv`, `gating.csv`.
+
+## Against Lu's own pipeline
+
+    uv run cell-sift compare
+
+Lu's classification, re-implemented from steps 1, 2, 4, 6 and 11 of their code: unmix each cell against 18 single-protein references and an unstained one, divide by a per-protein threshold, take the two highest. Their code was not run. The per-barcode results agree with their published Fig. 4C where checked (for example mClover3+mPapaya 0.050 against 0.047, mTFP1+mClover3 0.109 against 0.110, mTFP1+EGFP 0.746 against 0.746).
+
+**Without rejection,** all 61 measured barcodes, all cells above the cutoff:
+
+| Decoder | Mean recall | Barcodes below 0.90 | Mean recall, 48 without mTFP1 |
+|---|---|---|---|
+| Lu's pipeline | 0.901 | 11 | 0.965 |
+| unmix all 18, take two largest | 0.927 | 10 | 0.949 |
+| two-protein fit (free mix) | 0.962 | 5 | 0.968 |
+
+- **The lead over Lu is almost all mTFP1.** Lu reports trouble with it and also analyses the library without it. Here its barcodes are only left out of the average; thresholds and unmixing were not redone without it.
+- **Each has a barcode the other loses.** mClover3+mPapaya: 0.05 for Lu, 0.97 for free mix. mTagBFP2+mKate2: 0.89 for Lu, 0.16 for free mix. So the latter is not unrecoverable, as the earlier results here suggested.
+- Each method keeps its own preprocessing: Lu's unstained reference against no background subtraction in the others.
+
+**With rejection,** share of simulated three-protein cells rejected when a given share of real pair cells is read correctly. All methods learn from the same calibration halves; means over 5 seeds:
+
+| Real pair cells correct | Free mix | Network | Lu, best variant |
+|---|---|---|---|
+| 0.80 | 0.88 | 0.96 | 0.70 |
+| 0.85 | 0.80 | 0.94 | 0.60 |
+| 0.90 | 0.66 | 0.90 | 0.43 |
+| 0.90, uneven shares | 0.47 | 0.72 | 0.29 |
+
+- **The network is ahead at every point in this table.** Below about 0.7 pair cells correct the free mix rejects as much or more (`curves.png`). The three-protein cells are simulated in the same way as its training cells, which favours it.
+- **Lu's pipeline has no reject option.** The scores here are our extension: a high third score rejects. Six variants were tried (the third score alone, over the first or over the second; with or without a single-protein call), and the column shows the best at each point, chosen on test results, which favours it. It says nothing against their method for what it was built to do.
+
+Outputs in `../results/compare/`: `replication.csv`, `curves.csv`, `matched.csv`, `curves.png`.

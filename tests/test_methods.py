@@ -6,6 +6,7 @@ import pytest
 
 from cell_sift import barcode_axes as axes
 from cell_sift import (
+    compare,
     fcs,
     jurkat_levels,
     leftover,
@@ -262,3 +263,22 @@ def test_stoich_blends_contain_as_many_markers_as_asked():
     x, present = stoich.blends(np.random.default_rng(0), pool, count)
     assert (present.sum(axis=1) == count).all()
     assert x.sum(axis=1) == pytest.approx(1)
+
+
+def test_lu_rule_picks_the_two_proteins_in_a_cell():
+    spectra = references()
+    background = np.full(48, 1 / 48)
+    cells = [np.tile(1000 * r + 50 * background, (20, 1)) for r in spectra]
+    refs = compare.lu_references(cells, np.tile(50 * background, (20, 1)))
+    thresholds = compare.lu_thresholds(cells, refs)
+    pair = np.array([600 * spectra[2] + 400 * spectra[7] + 50 * background])
+    called = compare.top_pair(compare.lu_scores(pair, refs, thresholds))
+    assert called.tolist() == [compare.LIBRARY.index((2, 7))]
+
+
+def test_matched_points_are_nan_where_a_method_never_gets_that_far():
+    c = pd.DataFrame({"seed": 0, "method": "m", "pair_correct": [0.82, 0.5],
+                      "three proteins": [0.2, 0.8], "three proteins, uneven shares": [0.1, 0.7]})
+    out = compare.matched(c)["mean"]
+    assert out["three proteins", 0.80, "m"] == pytest.approx(0.2 + 0.6 * 0.02 / 0.32)
+    assert np.isnan(out["three proteins", 0.90, "m"])
