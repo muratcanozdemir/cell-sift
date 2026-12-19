@@ -4,6 +4,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# StoichRNA flow cytometry files (CC BY 4.0), for `cell-sift stoich`. 1.1 GB, so only on request.
+if [ "${1:-}" = stoich ]; then
+    zip=data/stoichrna/Figure_6_logic_gates.zip
+    mkdir -p data/stoichrna
+    [ -s "$zip" ] || curl -fL --retry 3 -o "$zip" \
+        https://zenodo.org/api/records/24961656/files/Figure_6_logic_gates.zip/content
+    echo "868d51675bd6ed3006940d05a8f4288076c8a49768d7f25a302b117af55c83b7  $zip" | sha256sum -c
+    exit
+fi
+
 lu=data/lu_repo
 if [ ! -d "$lu" ]; then
     git clone https://github.com/birtwistlelab/MuSIC-Fluorescent-Protein-Barcodes--Spectral_Unmixing "$lu"

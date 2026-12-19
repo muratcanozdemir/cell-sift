@@ -25,15 +25,15 @@ A small network trained only on blends of single-protein cells, shown on cells i
 Needs `git`, `curl` and [uv](https://docs.astral.sh/uv/). The data download is about 500 MB.
 
 ```sh
-./fetch_data.sh
+./fetch_data.sh          # add `./fetch_data.sh stoich` (1.1 GB) for `cell-sift stoich`
 uv sync
 uv run pytest
-uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer, network (some take several minutes)
+uv run cell-sift all    # or: axes, predict, select, levels, stress, leftover, transfer, network, stoich (some take several minutes)
 uv run cell-sift site   # rebuild site/data.json
 python3 -m http.server -d site
 ```
 
 ## Licence
 
-Code: [MIT](LICENSE). The third-party data is downloaded, not included: Lu et al. 2025 (GPL-3.0), DebarcodeR (MIT) and protein spectra from [FPbase](https://www.fpbase.org).
+Code: [MIT](LICENSE). The third-party data is downloaded, not included: Lu et al. 2025 (GPL-3.0), DebarcodeR (MIT) protein spectra from [FPbase](https://www.fpbase.org) and [StoichRNA](https://zenodo.org/records/24961656) (CC BY 4.0).
 `results/` and `site/data.json` are summaries computed from them, plus a small sample of DebarcodeR cells.

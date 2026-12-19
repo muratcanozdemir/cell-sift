@@ -1,0 +1,57 @@
+run,setting,method,cells,n,correct,rejected
+NOR,lenient,free mix,one colour,2000.0,0.9265,0.014499999999999999
+NOR,lenient,free mix,"two colours, gated",3131.3333333333335,0.9867006886353985,0.006804425018955749
+NOR,lenient,free mix,"two-colour tubes, every bright cell",4500.0,,0.011111111111111112
+NOR,lenient,free mix,"three markers, gated",3000.0,0.35333333333333333,0.35333333333333333
+NOR,lenient,free mix,"four markers, gated",3000.0,0.22866666666666666,0.22866666666666666
+NOR,lenient,free mix,"two colours, simulated",3000.0,0.8165555555555555,0.016555555555555556
+NOR,lenient,free mix,"three markers, simulated",3000.0,0.3521111111111111,0.3521111111111111
+NOR,lenient,network,one colour,2000.0,0.948,0.00016666666666666666
+NOR,lenient,network,"two colours, gated",3131.3333333333335,0.9989338132633035,0.00021505376344086021
+NOR,lenient,network,"two-colour tubes, every bright cell",4500.0,,0.004518518518518518
+NOR,lenient,network,"three markers, gated",3000.0,0.8613333333333334,0.8613333333333334
+NOR,lenient,network,"four markers, gated",3000.0,0.9412222222222222,0.9412222222222222
+NOR,lenient,network,"two colours, simulated",3000.0,0.9864444444444445,0.011888888888888888
+NOR,lenient,network,"three markers, simulated",3000.0,0.9814444444444445,0.9814444444444445
+NOR,strict,free mix,one colour,2000.0,0.9345,0.051666666666666666
+NOR,strict,free mix,"two colours, gated",3131.3333333333335,0.9501918377765817,0.042249506251455314
+NOR,strict,free mix,"two-colour tubes, every bright cell",4500.0,,0.07333333333333333
+NOR,strict,free mix,"three markers, gated",3000.0,0.41977777777777775,0.41977777777777775
+NOR,strict,free mix,"four markers, gated",3000.0,0.2988888888888889,0.2988888888888889
+NOR,strict,free mix,"two colours, simulated",3000.0,0.7752222222222223,0.08077777777777778
+NOR,strict,free mix,"three markers, simulated",3000.0,0.5594444444444444,0.5594444444444444
+NOR,strict,network,one colour,2000.0,0.985,0.004
+NOR,strict,network,"two colours, gated",3131.3333333333335,0.9967079217241933,0.003184551394086328
+NOR,strict,network,"two-colour tubes, every bright cell",4500.0,,0.020814814814814814
+NOR,strict,network,"three markers, gated",3000.0,0.9266666666666667,0.9266666666666667
+NOR,strict,network,"four markers, gated",3000.0,0.9917777777777778,0.9917777777777778
+NOR,strict,network,"two colours, simulated",3000.0,0.9465555555555555,0.052333333333333336
+NOR,strict,network,"three markers, simulated",3000.0,0.9954444444444445,0.9954444444444445
+NAND,lenient,free mix,one colour,2000.0,0.9368333333333334,0.011333333333333334
+NAND,lenient,free mix,"two colours, gated",3409.0,0.9760527652477782,0.012996909949775919
+NAND,lenient,free mix,"two-colour tubes, every bright cell",4500.0,,0.02348148148148148
+NAND,lenient,free mix,"three markers, gated",3000.0,0.3284444444444445,0.3284444444444445
+NAND,lenient,free mix,"four markers, gated",3000.0,0.1396666666666667,0.1396666666666667
+NAND,lenient,free mix,"two colours, simulated",3000.0,0.8786666666666667,0.020888888888888887
+NAND,lenient,free mix,"three markers, simulated",3000.0,0.4136666666666667,0.4136666666666667
+NAND,lenient,network,one colour,2000.0,0.9506666666666667,0.0008333333333333334
+NAND,lenient,network,"two colours, gated",3409.0,0.9977488532795791,0.0017629178479949424
+NAND,lenient,network,"two-colour tubes, every bright cell",4500.0,,0.007185185185185186
+NAND,lenient,network,"three markers, gated",3000.0,0.8985555555555557,0.8985555555555557
+NAND,lenient,network,"four markers, gated",3000.0,0.9797777777777777,0.9797777777777777
+NAND,lenient,network,"two colours, simulated",3000.0,0.9884444444444446,0.009666666666666667
+NAND,lenient,network,"three markers, simulated",3000.0,0.9833333333333334,0.9833333333333334
+NAND,strict,free mix,one colour,2000.0,0.944,0.04466666666666667
+NAND,strict,free mix,"two colours, gated",3409.0,0.8992817384640786,0.09230525715031623
+NAND,strict,free mix,"two-colour tubes, every bright cell",4500.0,,0.1322962962962963
+NAND,strict,free mix,"three markers, gated",3000.0,0.5162222222222222,0.5162222222222222
+NAND,strict,free mix,"four markers, gated",3000.0,0.5516666666666666,0.5516666666666666
+NAND,strict,free mix,"two colours, simulated",3000.0,0.8307777777777777,0.08622222222222221
+NAND,strict,free mix,"three markers, simulated",3000.0,0.7773333333333333,0.7773333333333333
+NAND,strict,network,one colour,2000.0,0.991,0.0034999999999999996
+NAND,strict,network,"two colours, gated",3409.0,0.9894377214250265,0.00977855276297254
+NAND,strict,network,"two-colour tubes, every bright cell",4500.0,,0.031111111111111107
+NAND,strict,network,"three markers, gated",3000.0,0.9594444444444444,0.9594444444444444
+NAND,strict,network,"four markers, gated",3000.0,0.997,0.997
+NAND,strict,network,"two colours, simulated",3000.0,0.9497777777777777,0.04833333333333333
+NAND,strict,network,"three markers, simulated",3000.0,0.995,0.995

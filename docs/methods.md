@@ -208,3 +208,36 @@ Share of cells handled correctly (for three proteins, rejected):
 - The figure in the README comes from a first run of the base network. Rerunning redraws it with a different layout.
 
 Outputs in `../results/network/`: `rejection.csv`, `embedding.png`.
+
+## Real cells with several markers (StoichRNA)
+
+    ./fetch_data.sh stoich
+    uv run cell-sift stoich
+
+Figure 6 of [StoichRNA](https://zenodo.org/records/24961656) (CC BY 4.0): two runs (NOR, NAND) on a CytoFLEX S with 13 fluorescence channels and four markers (BFP, GFP, RFP, iRFP). The reject-option decoders are rebuilt for these four markers and learn only from blends of single-colour cells. **These are not Lu's proteins, and the numbers do not transfer to Lu's barcodes.** 3 seeds.
+
+Which markers a cell carries is decided by gating four main channels, compensated with the single-colour tubes. A marker counts as present above 99.9% of cells that lack it. Which tube holds which colour is inferred from its channel pattern.
+
+Share of cells handled correctly (for three or four markers, rejected), range over the two runs:
+
+| Cells | Lenient: free mix | Lenient: network | Strict: free mix | Strict: network |
+|---|---|---|---|---|
+| one colour, real | 0.93-0.94 | 0.95 | 0.93-0.94 | 0.99 |
+| two colours, real, gated | 0.98-0.99 | 1.00 | 0.90-0.95 | 0.99-1.00 |
+| two colours, simulated | 0.82-0.88 | 0.99 | 0.78-0.83 | 0.95 |
+| three markers, real, gated | 0.33-0.35 | 0.86-0.90 | 0.42-0.52 | 0.93-0.96 |
+| three markers, simulated | 0.35-0.41 | 0.98 | 0.56-0.78 | 1.00 |
+| four markers, real, gated | 0.14-0.23 | 0.94-0.98 | 0.30-0.55 | 0.99-1.00 |
+
+- **The network's rejection holds on real cells,** though less well than on simulated ones for three markers (0.86-0.90 against 0.98, lenient).
+- **The free-mix rule rejects poorly here,** unlike on Lu's data. Why was not investigated.
+- In the two-colour tubes, where no third marker is present, the share of all bright cells rejected (no gating needed) is 0.005-0.007 for the network and 0.01-0.02 for free mix at the lenient setting, 0.02-0.03 and 0.07-0.13 at the strict one.
+
+Limits:
+
+- "Real" truth is a gate on the same measurement the decoders read, not an independent label. Cells with a weak extra marker fall below the gate and are counted as having fewer.
+- The gated two-colour cells exclude those where one marker is below the gate, so they are easier than the whole tube.
+- Four markers in 13 channels is a much smaller problem than 18 proteins in 48.
+- One instrument, and two runs two days apart. Single-colour references come from the same run as the test cells.
+
+Outputs in `../results/stoich/`: `rejection.csv`, `gating.csv`.

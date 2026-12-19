@@ -318,7 +318,7 @@ def plot(hidden, kind, truth, path):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(seed, variant) for seed in range(SEEDS) for variant in VARIANTS]
-    with get_context("fork").Pool(min(len(jobs), 16)) as pool:
+    with get_context("fork").Pool(2) as pool:  # two cores, so the machine stays usable
         results = pool.map(run, jobs, chunksize=1)
     rows = pd.DataFrame([r for part, _ in results for r in part])
     table = rows.groupby(["setting", "method", "cells"], sort=False)[["correct", "rejected"]].agg(

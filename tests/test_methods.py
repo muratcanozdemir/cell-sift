@@ -5,7 +5,17 @@ import pandas as pd
 import pytest
 
 from cell_sift import barcode_axes as axes
-from cell_sift import jurkat_levels, leftover, network, predict_pairs, select_set, stress, transfer
+from cell_sift import (
+    fcs,
+    jurkat_levels,
+    leftover,
+    network,
+    predict_pairs,
+    select_set,
+    stoich,
+    stress,
+    transfer,
+)
 
 
 def references(seed=0):
@@ -215,3 +225,40 @@ def test_triples_brightness_does_not_change_the_cells():
     plain = stress.make_triples(pool, references(), 20, np.random.default_rng(0))
     x, bright = stress.make_triples(pool, references(), 20, np.random.default_rng(0), totals=[np.ones(5)] * 18)
     assert (x == plain).all() and bright == pytest.approx(1)
+
+
+def test_fcs_reader_takes_offsets_and_floats_from_the_file():
+    keys = {"$TOT": 2, "$PAR": 2, "$BYTEORD": "4,3,2,1", "$DATATYPE": "F", "$P1N": "FSC-A",
+            "$P2N": "FL1-A", "$P2S": "FITC-A"}
+    text = ("|" + "|".join(f"{k}|{v}" for k, v in keys.items()) + "|").encode()
+    data = np.array([[1, 2], [3, 4]], ">f4").tobytes()
+    start, first = 58, 58 + len(text)
+    header = f"FCS3.0    {start:8}{first - 1:8}{first:8}{first + len(data) - 1:8}{0:8}{0:8}".encode()
+    x, names = fcs.read(header + text + data)
+    assert names == ["FSC-A", "FITC-A"] and x.tolist() == [[1, 2], [3, 4]]
+
+
+def test_compensation_recovers_marker_amounts_despite_spillover():
+    spill = np.eye(4) + 0.2 * np.eye(4, k=1)
+    singles = [np.tile(100 * spill[k], (5, 1)) for k in range(4)]
+    amounts = np.array([[3.0, 0, 5, 0]])
+    assert (amounts @ spill) @ stoich.compensation(singles, [0, 1, 2, 3]) == pytest.approx(amounts)
+
+
+def test_stoich_rules_tell_one_two_and_three_markers_apart():
+    refs = references()[:4]
+    x = np.array([refs[2], refs[0] / 2 + refs[1] / 2, refs[:3].mean(axis=0)])
+    x = x + np.random.default_rng(0).normal(0, 1e-5, x.shape)
+    labels = stoich.free_mix_labels(stoich.fits(x, refs), (0.5, 0.5, 0.5))
+    assert labels.tolist() == [stoich.SINGLE + 2, stoich.PAIRS.index((0, 1)), stoich.REJECT]
+    s = {"second": np.array([0.0, 1, 1]), "third": np.array([0.0, 0, 1]), "one": np.array([2, 2, 2]),
+         "pair": np.array([4, 4, 4])}
+    assert stoich.net_labels(s, (0.5, 0.5)).tolist() == [stoich.SINGLE + 2, 4, stoich.REJECT]
+
+
+def test_stoich_blends_contain_as_many_markers_as_asked():
+    pool = [np.tile(r, (5, 1)) for r in references()[:4]]
+    count = np.array([1, 2, 3] * 20)
+    x, present = stoich.blends(np.random.default_rng(0), pool, count)
+    assert (present.sum(axis=1) == count).all()
+    assert x.sum(axis=1) == pytest.approx(1)

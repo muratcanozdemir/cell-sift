@@ -24,6 +24,7 @@ A quick scan (8 searches, at most 3 results each) found embeddings of cells and 
 |---|---|---|
 | [Lu et al. 2025](https://doi.org/10.1021/acssynbio.4c00807) | Pairs of 18 fluorescent proteins, 48-channel spectral | 61 measured pairs, 18 single proteins |
 | [Reisman et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8410645/) (`jurkatFCB`) | 8 x 6 intensity levels of two dyes | 48 wells, 2,000 cells each |
+| [StoichRNA](https://zenodo.org/records/24961656) | Four fluorescent markers, 13 channels, not barcodes | A test of rejection on real cells |
 
 [Akkaya et al. 2016](https://doi.org/10.4049/jimmunol.1600727) gives a code design but no downloadable per-cell data in the text retrieved. Junker et al. 2022 could not be read. See [common-axes-check.md](common-axes-check.md) and [more-data.md](more-data.md).
 
@@ -48,6 +49,8 @@ Methods, full tables and limits are in [methods.md](methods.md).
 **8. Energy transfer does not explain the shifts in general.** Shift size does not track the Förster radius of the two proteins, and most shifts point away from where transfer would put them. mTagBFP2+mKate2 is the exception and matches closely, but it is one construct in one file. The proteins are expressed as separate chains, so transfer was not expected to be common.
 
 **9. A small network rejects better than the fit-based rule.** Trained only on blends of single-protein cells, at its strict setting it keeps 86% of real pair cells (against 81%) while rejecting 92% of simulated three-protein cells (against 87%). Adding brightness, an unmixing design or a separate protein count did not clearly improve it. The three-protein cells are simulated.
+
+**10. On other markers, the network also rejects real cells with too many.** On StoichRNA (four markers, 13 channels), at the lenient setting, a network trained on blends of single-colour cells rejected 86% to 90% of cells gated as carrying three markers and kept nearly all cells gated as carrying two. The fit-based rule rejected only 33% to 35%. The labels come from gating the same measurement, and these are not Lu's proteins.
 
 ## Limits
 

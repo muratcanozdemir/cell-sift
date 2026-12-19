@@ -12,6 +12,7 @@ ANALYSES = {
     "leftover": "leftover",
     "transfer": "transfer",
     "network": "network",
+    "stoich": "stoich",
 }
 
 
